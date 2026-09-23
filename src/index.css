@@ -169,16 +169,20 @@
    --------------------------------------------------------------------------- */
 
 :root {
-  --v2-ink: #08080A;
-  --v2-panel: #0C0C0F;
-  --v2-panel-raised: #111116;
-  --v2-line: #1E1E24;
-  --v2-line-soft: #16161B;
-  --v2-text: #ECECEF;
-  --v2-muted: #8C8C97;
-  --v2-dim: #5B5B66;
-  --v2-accent: #4ADE80;
-  --v2-accent-dim: rgba(74, 222, 128, 0.12);
+  --v2-ink: #09090b;
+  --v2-panel: #0f1015;
+  --v2-panel-raised: #14151f;
+  --v2-line: #27272a;
+  --v2-line-soft: #18181b;
+  --v2-text: #f4f4f5;
+  --v2-muted: #a1a1aa;
+  --v2-dim: #71717a;
+  --v2-accent: #f59e0b;
+  --v2-accent-dim: rgba(245, 158, 11, 0.12);
+}
+
+.font-serif-editorial {
+  font-family: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', Times, serif;
 }
 
 .v2-root {
