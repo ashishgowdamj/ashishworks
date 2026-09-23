@@ -5,7 +5,7 @@ import { Mono, SectionBar } from './primitives';
 import { CountUp, Reveal } from './motion';
 
 const chip =
-  'inline-flex items-center gap-2 px-3 py-2 text-[12.5px] font-medium leading-none transition-colors focus:outline-none';
+  'inline-flex items-center gap-2 px-3 py-2 text-[12.5px] font-medium leading-none transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]';
 
 /** The primary action — email carried in warm amber so it reads as the ask. */
 const chipPrimary = `${chip} border border-[rgba(245,158,11,0.35)] bg-[var(--v2-accent-dim)] text-[var(--v2-accent)] hover:bg-[rgba(245,158,11,0.2)]`;
@@ -22,7 +22,7 @@ export const ContactPanel = () => (
         className="font-serif text-[32px] sm:text-[42px] leading-[1.06] tracking-[-0.01em] mb-4 max-w-[16ch]"
         style={{ color: 'var(--v2-text)' }}
       >
-        Let's build something <em className="italic">real</em> together.
+        Let's build something <em>real</em> together.
       </h2>
       <p className="text-[13.5px] leading-relaxed mb-7 max-w-[58ch]" style={{ color: 'var(--v2-muted)' }}>
         Full-time roles, contract work, or a second opinion on something you're stuck on — all
