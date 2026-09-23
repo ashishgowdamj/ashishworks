@@ -8,16 +8,20 @@ import { Mono, SectionBar } from './primitives';
 
 const TopBar = () => (
   <div
-    className="flex items-center justify-between px-5 py-3 sticky top-0 z-30 backdrop-blur"
+    className="flex items-center justify-between px-5 py-3 sticky top-0 z-30 backdrop-blur-md"
     style={{
       borderBottom: '1px solid var(--v2-line)',
-      backgroundColor: 'rgba(12, 12, 15, 0.85)',
+      backgroundColor: 'rgba(9, 9, 11, 0.78)',
     }}
   >
-    <div className="flex items-center gap-2.5">
+    <div className="flex items-center gap-3">
       <span
-        className="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold"
-        style={{ backgroundColor: 'var(--v2-accent)', color: '#08080A' }}
+        className="w-7 h-7 rounded flex items-center justify-center text-[11px] font-bold"
+        style={{
+          backgroundColor: 'var(--v2-accent)',
+          color: '#08080A',
+          boxShadow: 'inset 0 0 0 1px rgba(245, 158, 11, 0.55)',
+        }}
       >
         AG
       </span>
@@ -26,25 +30,37 @@ const TopBar = () => (
 
     <div className="flex items-center gap-3">
       {profile.available && (
-        <span className="flex items-center gap-1.5">
+        <span className="flex items-center gap-2">
           <span className="relative flex h-1.5 w-1.5">
             <span
-              className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-70"
+              className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-50"
               style={{ backgroundColor: 'var(--v2-accent)' }}
             />
             <span
               className="relative inline-flex rounded-full h-1.5 w-1.5"
-              style={{ backgroundColor: 'var(--v2-accent)' }}
+              style={{
+                backgroundColor: 'var(--v2-accent)',
+                boxShadow: '0 0 0 1px var(--v2-accent)',
+              }}
             />
           </span>
-          <Mono>open to work</Mono>
+          <span
+            className="v2-mono text-[10px] uppercase tracking-[0.14em]"
+            style={{ color: 'var(--v2-accent)' }}
+          >
+            open to work
+          </span>
         </span>
       )}
       <a
         href={profile.resumePath}
         download="Ashish_Gowda_MJ_Resume.pdf"
-        className="v2-mono text-[11px] px-2 py-1 rounded transition-colors flex items-center gap-1.5"
-        style={{ backgroundColor: 'rgba(255,255,255,0.06)', color: 'var(--v2-text)' }}
+        className="v2-mono flex items-center gap-1.5 text-[11px] px-2 py-1 transition-colors"
+        style={{
+          border: '1px solid rgba(245, 158, 11, 0.32)',
+          backgroundColor: 'var(--v2-accent-dim)',
+          color: 'var(--v2-accent)',
+        }}
       >
         <Download className="w-3 h-3" />
         CV
@@ -63,19 +79,31 @@ const Hero = () => {
   const reduced = useReducedMotion();
 
   return (
-    <div className="px-5 pt-10 pb-8 min-h-[78vh] flex flex-col justify-center" id="home">
-      <motion.div variants={stagger(0.1, 0.09)} initial="hidden" animate="show">
+    <div
+      className="px-5 pt-14 pb-10 sm:pt-20 sm:pb-14 min-h-[78vh] flex flex-col justify-center"
+      id="home"
+      style={{ color: 'var(--v2-text)' }}
+    >
+      <motion.div
+        variants={stagger(0.1, 0.09)}
+        initial="hidden"
+        animate="show"
+        className="[&::selection]:bg-[var(--v2-accent-dim)]"
+      >
         <motion.p
           variants={fadeUp}
-          className="text-[13px] mb-5"
-          style={{ color: 'var(--v2-muted)' }}
+          className="v2-mono text-[11px] uppercase tracking-[0.18em] mb-6"
+          style={{ color: 'var(--v2-dim)' }}
         >
+          <span className="mr-2 inline-block text-[13px]" style={{ color: 'var(--v2-accent)' }}>
+            {'\u00A7'}
+          </span>
           Hi, I'm Ashish Gowda M J
         </motion.p>
 
         {/* Each line clips up from behind its own mask on load. */}
         <h1
-          className="text-[23px] xs:text-[26px] sm:text-[42px] font-bold leading-[1.18] tracking-tight mb-6"
+          className="font-serif text-3xl sm:text-5xl md:text-6xl leading-[1.1] tracking-[-0.01em] mb-8"
           style={{ color: 'var(--v2-text)' }}
         >
           {HERO_LINES.map((line, i) => (
@@ -89,12 +117,9 @@ const Hero = () => {
                 {i === 0 ? (
                   <>
                     I build{' '}
-                    <span
-                      className="underline decoration-2 underline-offset-[6px]"
-                      style={{ textDecorationColor: 'var(--v2-accent)' }}
-                    >
+                    <em className="italic" style={{ fontStyle: 'italic' }}>
                       real-time systems
-                    </span>
+                    </em>
                   </>
                 ) : (
                   line
@@ -106,7 +131,7 @@ const Hero = () => {
 
         <motion.p
           variants={fadeUp}
-          className="text-[13.5px] leading-relaxed mb-6 max-w-[54ch]"
+          className="text-[14px] leading-relaxed mb-8 max-w-[54ch]"
           style={{ color: 'var(--v2-muted)' }}
         >
           A console tracking thousands of vehicles as they move. A mobile app and the admin portal
@@ -114,44 +139,48 @@ const Hero = () => {
           road. Most of it lives behind a login.
         </motion.p>
 
-        <motion.div variants={fadeUp} className="mb-6">
+        <motion.div variants={fadeUp} className="mb-8">
           <Telemetry />
         </motion.div>
 
-        <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-2">
+        <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-2.5">
           <span
-            className="flex items-center gap-1.5 px-2 py-1 rounded"
-            style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}
+            className="flex items-center gap-1.5 px-2 py-1"
+            style={{
+              border: '1px solid var(--v2-line)',
+              backgroundColor: 'rgba(255,255,255,0.02)',
+            }}
           >
             <MapPin className="w-3 h-3" style={{ color: 'var(--v2-dim)' }} />
-            <Mono>{profile.location}</Mono>
+            <Mono dim>{profile.location}</Mono>
           </span>
           <a
             href={profile.agency}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-2 py-1 rounded transition-colors hover:bg-white/[0.07]"
-            style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}
+            className="flex items-center gap-1.5 px-2 py-1 transition-colors bg-[var(--v2-accent-dim)] hover:bg-[rgba(245,158,11,0.18)]"
+            style={{ border: '1px solid rgba(245, 158, 11, 0.28)', color: 'var(--v2-accent)' }}
           >
-            <Globe className="w-3 h-3" style={{ color: 'var(--v2-accent)' }} />
-            <Mono>vortex lane</Mono>
+            <Globe className="w-3 h-3" />
+            <span className="v2-mono text-[11px] tracking-[0.02em]">{profile.agency}</span>
           </a>
         </motion.div>
       </motion.div>
 
       {/* Scroll cue */}
       <motion.div
-        className="mt-10 flex items-center gap-2"
+        className="mt-12 flex items-center gap-2.5"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.1, duration: 0.6 }}
       >
+        <span className="w-px h-3.5" style={{ backgroundColor: 'var(--v2-line)' }} />
         <motion.span
           animate={reduced ? undefined : { y: [0, 4, 0] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
           className="flex"
         >
-          <ChevronDown className="w-3.5 h-3.5" style={{ color: 'var(--v2-dim)' }} />
+          <ChevronDown className="w-3.5 h-3.5" style={{ color: 'var(--v2-accent)' }} />
         </motion.span>
         <Mono dim>scroll for the work</Mono>
       </motion.div>
