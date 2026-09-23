@@ -12,6 +12,7 @@ export const profile = {
   github: "https://github.com/ashishgowdamj",
   linkedin: "https://linkedin.com/in/ashishgowdamj",
   agency: "https://vortex-lane.vercel.app",
+  agencyLabel: "vortex lane",
   resumePath: "/Ashish-Gowda-MJ-Resume.pdf",
   available: true,
 };

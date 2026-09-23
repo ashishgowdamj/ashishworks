@@ -104,7 +104,6 @@ const Hero = () => {
         {/* Each line clips up from behind its own mask on load. */}
         <h1
           className="font-serif text-3xl sm:text-5xl md:text-6xl leading-[1.1] tracking-[-0.01em] mb-8"
-          style={{ color: 'var(--v2-text)' }}
         >
           {HERO_LINES.map((line, i) => (
             <span key={line} className="block overflow-hidden">
@@ -117,7 +116,7 @@ const Hero = () => {
                 {i === 0 ? (
                   <>
                     I build{' '}
-                    <em className="italic" style={{ fontStyle: 'italic' }}>
+                    <em className="italic">
                       real-time systems
                     </em>
                   </>
@@ -162,7 +161,7 @@ const Hero = () => {
             style={{ border: '1px solid rgba(245, 158, 11, 0.28)', color: 'var(--v2-accent)' }}
           >
             <Globe className="w-3 h-3" />
-            <span className="v2-mono text-[11px] tracking-[0.02em]">{profile.agency}</span>
+            <span className="v2-mono text-[11px] tracking-[0.02em]">{profile.agencyLabel}</span>
           </a>
         </motion.div>
       </motion.div>
