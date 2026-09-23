@@ -136,7 +136,7 @@ const WorkRow = ({ project }: { project: Project }) => {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="w-full flex items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-white/[0.02] focus:outline-none focus-visible:bg-white/[0.04]"
+        className="w-full flex items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-white/[0.02] focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]"
       >
         <ChevronRight
           className={`w-3.5 h-3.5 shrink-0 transition-transform duration-300 ${open ? 'rotate-90' : ''}`}

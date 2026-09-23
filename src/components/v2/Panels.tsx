@@ -177,7 +177,7 @@ export const FaqPanel = () => {
               type="button"
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="w-full flex items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-white/[0.025] focus:outline-none focus-visible:bg-white/[0.04]"
+              className="w-full flex items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-white/[0.025] focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]"
             >
               <Plus
                 className={`w-3.5 h-3.5 shrink-0 transition-transform ${isOpen ? 'rotate-45' : ''}`}

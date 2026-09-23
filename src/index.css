@@ -165,7 +165,7 @@
 /* ---------------------------------------------------------------------------
    v2 design tokens.
    A deliberately narrow, dense, terminal-adjacent look: one framed column on a
-   dotted field, monospace for metadata, a single signal-green accent.
+   dotted field, monospace for metadata, a single warm-amber accent.
    --------------------------------------------------------------------------- */
 
 :root {
