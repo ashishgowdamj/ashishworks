@@ -21,8 +21,9 @@ export default {
 		extend: {
 			fontFamily: {
 				serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-				mono: ['"JetBrains Mono"', 'monospace'],
 				sans: ['Inter', 'sans-serif'],
+				mono: ['"JetBrains Mono"', 'monospace'],
+				display: ['"Instrument Serif"', 'Georgia', 'serif'],
 			},
 			screens: {
 				xs: '420px'

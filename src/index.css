@@ -147,20 +147,53 @@
 /* Removed custom spacing overrides to keep Tailwind defaults consistent */
 
 @layer utilities {
-  .hover-scale {
-    @apply transition-transform duration-200 hover:scale-105;
-  }
+   .hover-scale {
+     @apply transition-transform duration-200 hover:scale-105;
+   }
 
-  .animate-fade-in {
-    animation: fade-in 0.6s ease-out forwards;
-  }
+   .animate-fade-in {
+     animation: fade-in 0.6s ease-out forwards;
+   }
 
-  .animate-fade-in:nth-child(1) { animation-delay: 0.1s; }
-  .animate-fade-in:nth-child(2) { animation-delay: 0.2s; }
-  .animate-fade-in:nth-child(3) { animation-delay: 0.3s; }
-  .animate-fade-in:nth-child(4) { animation-delay: 0.4s; }
-  .animate-fade-in:nth-child(5) { animation-delay: 0.5s; }
-}
+   .animate-fade-in:nth-child(1) { animation-delay: 0.1s; }
+   .animate-fade-in:nth-child(2) { animation-delay: 0.2s; }
+   .animate-fade-in:nth-child(3) { animation-delay: 0.3s; }
+   .animate-fade-in:nth-child(4) { animation-delay: 0.4s; }
+   .animate-fade-in:nth-child(5) { animation-delay: 0.5s; }
+ }
+
+ /* --- Apple spacing, ambient glow, nav, hairline, scroll hint --- */
+
+ @keyframes ambient-glow {
+   0%, 100% { opacity: 0.6; transform: translate(0, 0) scale(1); }
+   50% { opacity: 0.85; transform: translate(-2%, -1%) scale(1.04); }
+ }
+
+ .v2-ambient-glow {
+   position: absolute;
+   width: 600px; height: 600px;
+   border-radius: 50%;
+   background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, transparent 70%);
+   filter: blur(80px);
+   animation: ambient-glow 8s ease-in-out infinite;
+   pointer-events: none;
+ }
+
+ .v2-nav {
+   backdrop-filter: blur(12px);
+   -webkit-backdrop-filter: blur(12px);
+ }
+
+ .v2-hairline {
+   border: 1px solid var(--v2-line);
+ }
+
+ @keyframes scroll-bounce {
+   0%, 100% { transform: translateY(0); opacity: 0.5; }
+   50% { transform: translateY(6px); opacity: 1; }
+ }
+
+ .v2-scroll-hint { animation: scroll-bounce 2s ease-in-out infinite; }
 
 /* ---------------------------------------------------------------------------
    v2 design tokens.
@@ -186,11 +219,12 @@
 }
 
 .v2-root {
-  background-color: var(--v2-ink);
-  color: var(--v2-text);
-  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+   background-color: var(--v2-ink);
+   color: var(--v2-text);
+   font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+   -webkit-font-smoothing: antialiased;
+   overflow-x: hidden;
+ }
 
 .v2-mono {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -198,10 +232,10 @@
 
 /* Dotted field behind the column. */
 .v2-field {
-  background-image: radial-gradient(var(--v2-line) 1px, transparent 1px);
-  background-size: 22px 22px;
-  background-position: -1px -1px;
-}
+   background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+   background-size: 22px 22px;
+   background-position: -1px -1px;
+ }
 
 /* The column itself sits above the dots with its own flat surface. */
 .v2-column {
