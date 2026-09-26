@@ -144,23 +144,8 @@
   }
 }
 
-/* Removed custom spacing overrides to keep Tailwind defaults consistent */
-
 @layer utilities {
-   .hover-scale {
-     @apply transition-transform duration-200 hover:scale-105;
-   }
-
-   .animate-fade-in {
-     animation: fade-in 0.6s ease-out forwards;
-   }
-
-   .animate-fade-in:nth-child(1) { animation-delay: 0.1s; }
-   .animate-fade-in:nth-child(2) { animation-delay: 0.2s; }
-   .animate-fade-in:nth-child(3) { animation-delay: 0.3s; }
-   .animate-fade-in:nth-child(4) { animation-delay: 0.4s; }
-   .animate-fade-in:nth-child(5) { animation-delay: 0.5s; }
- }
+}
 
  /* --- Apple spacing, ambient glow, nav, hairline, scroll hint --- */
 
@@ -202,10 +187,9 @@
    --------------------------------------------------------------------------- */
 
 :root {
-  --v2-ink: #09090b;
-  --v2-panel: #0f1015;
-  --v2-panel-raised: #14151f;
-  --v2-line: #27272a;
+   --v2-ink: #09090b;
+   --v2-panel: #0f1015;
+   --v2-line: #27272a;
   --v2-line-soft: #18181b;
   --v2-text: #f4f4f5;
   --v2-muted: #a1a1aa;

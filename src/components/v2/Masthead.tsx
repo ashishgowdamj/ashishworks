@@ -16,13 +16,11 @@ const Hero = () => {
       <div className="v2-ambient-glow absolute top-[20%] right-[10%]" />
       <div className="relative z-10 flex flex-col items-center">
         <motion.div
-          variants={stagger(0.1, 0.09)}
-          initial="hidden"
-          animate="show"
+          {...(reduced ? { initial: "show", animate: "show" } : { variants: stagger(0.1, 0.09), initial: "hidden", animate: "show" })}
           className="text-center"
         >
           <motion.p
-            variants={fadeUp}
+            {...(reduced ? { initial: "show", animate: "show" } : { variants: fadeUp })}
             className="v2-mono text-[11px] uppercase tracking-[0.18em] mb-6"
             style={{ color: 'var(--v2-accent)' }}
           >
@@ -30,7 +28,7 @@ const Hero = () => {
           </motion.p>
 
           <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[0.95] mb-6">
-            <motion.span variants={fadeUp}>
+            <motion.span {...(reduced ? { initial: "show", animate: "show" } : { variants: fadeUp })}>
               I build{' '}
               <em className="italic" style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}>
                 real-time systems
@@ -40,14 +38,14 @@ const Hero = () => {
           </h1>
 
           <motion.p
-            variants={fadeUp}
+            {...(reduced ? { initial: "show", animate: "show" } : { variants: fadeUp })}
             className="font-sans text-base sm:text-lg leading-relaxed mb-8 max-w-md mx-auto"
             style={{ color: 'var(--v2-muted)' }}
           >
             Interfaces people actually run them from.
           </motion.p>
 
-          <motion.div variants={fadeUp} className="mb-16">
+          <motion.div {...(reduced ? { initial: "show", animate: "show" } : { variants: fadeUp })} className="mb-16">
             <a
               href="#work"
               className="inline-flex items-center gap-2 font-sans text-sm tracking-wide"
@@ -60,9 +58,7 @@ const Hero = () => {
 
         <motion.div
           className="v2-scroll-hint flex flex-col items-center gap-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.1, duration: 0.6 }}
+          {...(reduced ? { initial: { opacity: 1 }, animate: { opacity: 1 } } : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { delay: 1.1, duration: 0.6 } })}
         >
           <span className="w-px h-3.5" style={{ backgroundColor: 'var(--v2-line)' }} />
           <ChevronDown className="w-4 h-4" style={{ color: 'var(--v2-accent)' }} />

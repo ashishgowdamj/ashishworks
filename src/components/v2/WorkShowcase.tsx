@@ -25,7 +25,7 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
             <img src={project.image} alt={project.title} className="w-full h-auto block" loading="lazy" />
           </div>
         ) : (
-          <div className="rounded-xl overflow-hidden border border-[var(--v2-line)] mb-4 flex items-center justify-center" style={{ background: 'linear-gradient(to bottom right, var(--v2-panel-raised), var(--v2-panel))', minHeight: 160 }}>
+          <div className="rounded-xl overflow-hidden border border-[var(--v2-line)] mb-4 flex items-center justify-center" style={{ backgroundColor: 'var(--v2-panel)', minHeight: 160 }}>
             <Mono dim>{project.domain}</Mono>
           </div>
         )}
@@ -37,7 +37,7 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
           ))}
         </div>
         {project.link && (
-          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-4 text-sm font-medium" style={{ color: 'var(--v2-accent)' }}>
+          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-4 text-sm font-medium focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-accent)' }}>
             Explore <ArrowUpRight className="w-4 h-4" />
           </a>
         )}
@@ -48,7 +48,7 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
 
 const WorkShowcase = () => (
   <>
-    <SectionBar title="Work" id="work" />
+    <SectionBar title="Work" />
 
     <section className="relative min-h-[80vh] flex items-center">
       <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-20 w-full grid lg:grid-cols-2 gap-10 items-center">
@@ -63,7 +63,7 @@ const WorkShowcase = () => (
             <span className="font-serif text-2xl" style={{ color: 'var(--v2-accent)' }}><CountUp value="2,000+" /> vehicles</span>
             <span className="font-serif text-2xl" style={{ color: 'var(--v2-accent)' }}><CountUp value="<200ms" /> latency</span>
           </div>
-          <a href={featured.link || '#'} className="inline-flex items-center gap-1.5 mt-6 text-sm font-medium" style={{ color: 'var(--v2-accent)' }}>
+          <a href={featured.link || '#'} className="inline-flex items-center gap-1.5 mt-6 text-sm font-medium focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-accent)' }}>
             Explore <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>

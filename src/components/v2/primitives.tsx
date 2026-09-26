@@ -110,7 +110,7 @@ export const Row = ({
   href?: string;
 }) => {
   const className =
-    'w-full text-left px-5 py-3 transition-colors hover:bg-white/[0.025] focus:outline-none focus-visible:bg-white/[0.04]';
+    'w-full text-left px-5 py-3 transition-colors hover:bg-white/[0.025] focus:outline-none focus-visible:bg-white/[0.04] focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]';
 
   if (href) {
     return (

@@ -32,15 +32,15 @@ export const Nav = () => {
             </a>
             <div className="hidden sm:flex items-center gap-8">
               {links.map((l) => (
-                <a key={l.label} href={l.href} className="text-sm tracking-widest uppercase" style={{ color: 'var(--v2-muted)' }}>
+                <a key={l.label} href={l.href} className="text-sm tracking-widest uppercase focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-muted)' }}>
                   {l.label}
                 </a>
               ))}
-              <a href={profile.resumePath} download className="ml-2 text-xs tracking-widest uppercase px-3 py-1.5 rounded border border-[var(--v2-line)]" style={{ color: 'var(--v2-muted)' }}>
+              <a href={profile.resumePath} download className="ml-2 text-xs tracking-widest uppercase px-3 py-1.5 rounded border border-[var(--v2-line)] focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-muted)' }}>
                 cv
               </a>
             </div>
-            <button onClick={() => setMenuOpen(true)} className="sm:hidden" style={{ color: 'var(--v2-text)' }}>
+            <button onClick={() => setMenuOpen(true)} className="sm:hidden focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-text)' }}>
               <Menu className="w-5 h-5" />
             </button>
           </nav>
@@ -59,17 +59,17 @@ export const Nav = () => {
             <div className="flex-1 flex justify-center">
               <div className="hidden sm:flex items-center gap-8">
                 {links.map((l) => (
-                  <a key={l.label} href={l.href} className="text-sm tracking-widest uppercase" style={{ color: 'var(--v2-muted)' }}>
+                  <a key={l.label} href={l.href} className="text-sm tracking-widest uppercase focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-muted)' }}>
                     {l.label}
                   </a>
                 ))}
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <a href={profile.resumePath} download className="text-xs tracking-widest uppercase px-3 py-1.5 rounded border border-[var(--v2-line)]" style={{ color: 'var(--v2-muted)' }}>
+              <a href={profile.resumePath} download className="text-xs tracking-widest uppercase px-3 py-1.5 rounded border border-[var(--v2-line)] focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-muted)' }}>
                 cv
               </a>
-              <button onClick={() => setMenuOpen(true)} className="sm:hidden" style={{ color: 'var(--v2-text)' }}>
+              <button onClick={() => setMenuOpen(true)} className="sm:hidden focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-text)' }}>
                 <Menu className="w-5 h-5" />
               </button>
             </div>
@@ -83,16 +83,16 @@ export const Nav = () => {
             className="fixed inset-0 z-50 bg-[rgba(9,9,11,0.95)] flex items-center justify-center"
             onClick={() => setMenuOpen(false)}
           >
-            <button onClick={() => setMenuOpen(false)} className="absolute top-6 right-6" style={{ color: 'var(--v2-text)' }}>
+            <button onClick={() => setMenuOpen(false)} className="absolute top-6 right-6 focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-text)' }}>
               <X className="w-6 h-6" />
             </button>
             <div className="flex flex-col items-center gap-8">
               {links.map((l) => (
-                <a key={l.label} href={l.href} onClick={() => setMenuOpen(false)} className="font-serif text-2xl sm:text-3xl" style={{ color: 'var(--v2-text)' }}>
+                <a key={l.label} href={l.href} onClick={() => setMenuOpen(false)} className="font-serif text-2xl sm:text-3xl focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-text)' }}>
                   {l.label}
                 </a>
               ))}
-              <a href={profile.resumePath} download className="mt-4 text-sm tracking-widest uppercase px-4 py-2 rounded border border-[var(--v2-line)]" style={{ color: 'var(--v2-muted)' }}>
+              <a href={profile.resumePath} download className="mt-4 text-sm tracking-widest uppercase px-4 py-2 rounded border border-[var(--v2-line)] focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-muted)' }}>
                 cv
               </a>
             </div>
