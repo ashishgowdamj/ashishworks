@@ -1,49 +1,5 @@
 import React from 'react';
 
-/**
- * The page is one narrow column on a dotted field. Everything below composes
- * inside it — no full-bleed sections, no cards floating in space.
- */
-export const Column = ({ children }: { children: React.ReactNode }) => (
-  <div className="v2-field min-h-screen w-full flex justify-center">
-    <div className="v2-column w-full max-w-[720px]">{children}</div>
-  </div>
-);
-
-/** A labelled strip that opens each section, flush to the column edges. */
-export const SectionBar = ({
-  title,
-  action,
-  id,
-}: {
-  title: string;
-  action?: React.ReactNode;
-  id?: string;
-}) => (
-  <div
-    id={id}
-    className="flex items-baseline justify-between gap-4 px-5 py-3 scroll-mt-16"
-    style={{
-      borderTop: '1px solid var(--v2-line)',
-      borderBottom: '1px solid var(--v2-line)',
-    }}
-  >
-    <h2
-      className="font-sans font-semibold text-[15px]"
-      style={{ color: 'var(--v2-text)', lineHeight: 1.15 }}
-    >
-      <span
-        className="v2-mono mr-3 text-[13px]"
-        style={{ color: 'var(--v2-accent)', fontStyle: 'normal' }}
-      >
-        {'\u00A7'}
-      </span>
-      {title}
-    </h2>
-    {action}
-  </div>
-);
-
 /** Small monospace metadata. Used for handles, years, categories, counts. */
 export const Mono = ({
   children,
@@ -128,10 +84,3 @@ export const Row = ({
   }
   return <div className={className}>{children}</div>;
 };
-
-/** Body copy inside the column. */
-export const Prose = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[13.5px] leading-relaxed" style={{ color: 'var(--v2-muted)' }}>
-    {children}
-  </p>
-);

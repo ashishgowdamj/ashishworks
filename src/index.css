@@ -139,55 +139,6 @@
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.v2-nav {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.v2-hairline {
-  border: 1px solid var(--v2-line);
-}
-
-.v2-field {
-  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
-  background-size: 22px 22px;
-  background-position: -1px -1px;
-}
-
-.v2-column {
-  background-color: var(--v2-panel);
-  border-left: 1px solid var(--v2-line);
-  border-right: 1px solid var(--v2-line);
-}
-
-.v2-divide > * + * {
-  border-top: 1px solid var(--v2-line-soft);
-}
-
-.v2-rail {
-  position: fixed;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 8px 0;
-  z-index: 100;
-}
-
-.v2-rail-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--v2-dim);
-  transition: background 0.2s ease;
-}
-
-.v2-rail-dot.active {
-  background: var(--v2-accent);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .v2-root *,
   .v2-root *::before,
