@@ -1,258 +1,161 @@
 import React, { useState } from 'react';
-import { Plus, GraduationCap } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import {
-  experience,
   stack,
   process,
-  services,
   faqs,
   education,
   courses,
-  now,
 } from '@/lib/content';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Mono, SectionBar, Tag } from './primitives';
+import { Mono } from './primitives';
 import { EASE, Reveal } from './motion';
 
-const rowBorder = { borderBottom: '1px solid var(--v2-line-soft)' };
-const bandStyle = { ...rowBorder, backgroundColor: 'rgba(255,255,255,0.015)' };
-
-/** Item title in the editorial serif — one voice for every heading in a row. */
-const titleCls = 'font-serif-editorial text-[15.5px] leading-none';
-const bodyCls = 'text-[13px] leading-relaxed';
-
-export const NowPanel = () => (
-  <>
-    <SectionBar title="Now" id="now" action={<Mono dim>{now.updated}</Mono>} />
-    {now.items.map((item, i) => (
-      <Reveal key={item.title} delay={i * 0.05}>
-        <div className="px-5 py-4 flex items-start gap-3" style={rowBorder}>
-          <span
-            className="mt-[7px] w-1.5 h-1.5 rounded-full shrink-0"
-            style={{ backgroundColor: 'var(--v2-accent)' }}
-          />
-          <div className="min-w-0">
-            <p className={`${titleCls} text-[16px] mb-2`} style={{ color: 'var(--v2-text)' }}>
-              {item.title}
-            </p>
-            <p className={`${bodyCls} max-w-[58ch]`} style={{ color: 'var(--v2-muted)' }}>
-              {item.detail}
-            </p>
-          </div>
-        </div>
-      </Reveal>
-    ))}
-  </>
+export const AboutPanel = () => (
+  <section id="about" className="min-h-[60vh] flex items-center">
+    <div className="max-w-3xl mx-auto px-6 text-center">
+      <p className="font-serif text-2xl sm:text-4xl" style={{ color: 'var(--v2-text)' }}>
+        Shipping real-time systems for teams that need them.
+      </p>
+      <p className="text-[var(--v2-muted)] mt-4">
+        Currently at Dhanvith Ventures, building products that live behind a login — and running Vortex Lane on the side.
+      </p>
+    </div>
+  </section>
 );
 
-export const ExperiencePanel = () => (
-  <>
-    <SectionBar title="Experience" id="about" />
-    {experience.map((role, i) => (
-      <Reveal key={`${role.company}-${role.title}`} delay={i * 0.06}>
-        <div className="px-5 py-4 transition-colors hover:bg-white/[0.02]" style={rowBorder}>
-          <div className="flex items-baseline justify-between gap-3 mb-1.5">
-            <span className="text-[14.5px] font-bold tracking-tight" style={{ color: 'var(--v2-text)' }}>
-              {role.company}
-            </span>
-            <Mono dim className="shrink-0">
-              {role.period}
-            </Mono>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="text-[13px]" style={{ color: 'var(--v2-text)' }}>
-              {role.title}
-            </span>
-            <Tag>{role.type}</Tag>
-          </div>
-          <p className={`${bodyCls} max-w-[62ch]`} style={{ color: 'var(--v2-muted)' }}>
-            {role.detail}
+export const StackStrip = () => (
+  <div className="border-t border-b border-[var(--v2-line)] py-8">
+    <div className="max-w-6xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-4">
+      {stack.flatMap((group) => group.items).map((item) => (
+        <div key={item.name} className="text-center">
+          <p className="v2-mono text-sm font-medium" style={{ color: 'var(--v2-text)' }}>
+            {item.name}
+          </p>
+          <p className="v2-mono text-[10px] mt-1" style={{ color: 'var(--v2-dim)' }}>
+            {item.detail.slice(0, 20)}...
           </p>
         </div>
-      </Reveal>
-    ))}
-  </>
-);
-
-export const StackPanel = () => (
-  <>
-    <SectionBar title="Stack" id="stack" action={<Mono dim>what I reach for</Mono>} />
-    {stack.map((group) => (
-      <div key={group.title}>
-        <div className="flex items-baseline justify-between gap-3 px-5 py-3" style={bandStyle}>
-          <span className={`${titleCls} text-[15px]`} style={{ color: 'var(--v2-text)' }}>
-            {group.title}
-          </span>
-          <Mono dim className="shrink-0 text-right">
-            {group.note}
-          </Mono>
-        </div>
-        <div className="grid sm:grid-cols-2">
-          {group.items.map((item, i) => (
-            <div
-              key={item.name}
-              className={`px-5 py-3 border-b border-[var(--v2-line-soft)] ${
-                i % 2 === 0 ? 'sm:border-r sm:border-[var(--v2-line-soft)]' : ''
-              }`}
-            >
-              <p
-                className="v2-mono text-[12px] tracking-[0.02em] mb-1"
-                style={{ color: 'var(--v2-text)' }}
-              >
-                {item.name}
-              </p>
-              <p className={`${bodyCls} text-[12.5px]`} style={{ color: 'var(--v2-muted)' }}>
-                {item.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    ))}
-  </>
-);
-
-export const ProcessPanel = () => (
-  <>
-    <SectionBar title="How I work" id="process" />
-    {process.map((item, i) => (
-      <Reveal key={item.step} delay={i * 0.05}>
-        <div className="px-5 py-4 flex items-start gap-4" style={rowBorder}>
-          <span
-            className="font-serif-editorial text-[26px] leading-none shrink-0 tabular-nums"
-            style={{ color: 'var(--v2-accent)' }}
-          >
-            {item.step}
-          </span>
-          <div className="min-w-0">
-            <p className={`${titleCls} mb-1.5`} style={{ color: 'var(--v2-text)' }}>
-              {item.title}
-            </p>
-            <p className={bodyCls} style={{ color: 'var(--v2-muted)' }}>
-              {item.detail}
-            </p>
-          </div>
-        </div>
-      </Reveal>
-    ))}
-  </>
-);
-
-export const ServicesPanel = () => (
-  <>
-    <SectionBar title="Services" id="services" action={<Mono dim>hire or contract</Mono>} />
-    <div className="px-5 py-4">
-      <div className="grid sm:grid-cols-2 gap-2.5">
-        {services.map((service, i) => (
-          <Reveal
-            key={service.title}
-            delay={i * 0.05}
-            className="h-full px-4 py-3.5 rounded-sm border border-[var(--v2-line-soft)] bg-white/[0.015] transition-colors hover:bg-white/[0.03]"
-          >
-            <p className={`${titleCls} mb-2`} style={{ color: 'var(--v2-text)' }}>
-              {service.title}
-              <span style={{ color: 'var(--v2-accent)' }}> —</span>
-            </p>
-            <p className="text-[12.5px] leading-relaxed" style={{ color: 'var(--v2-muted)' }}>
-              {service.detail}
-            </p>
-          </Reveal>
-        ))}
-      </div>
+      ))}
     </div>
-  </>
+  </div>
 );
+
+export const ProcessTimeline = () => {
+  const reduced = useReducedMotion();
+  return (
+    <div className="relative">
+      <div className="absolute left-1/2 top-0 bottom-0 w-px bg-[var(--v2-line)]" />
+      {process.map((step, i) => {
+        const isLeft = i % 2 === 0;
+        const code = `stage:${step.title.split(' ')[0].toLowerCase()}`;
+        return (
+          <Reveal key={step.step} delay={i * 0.05}>
+            <div
+              className={`relative flex items-center gap-8 ${isLeft ? 'flex-row' : 'flex-row-reverse'}`}
+            >
+              <div className="w-1/2 pr-8 text-right">
+                <span
+                  className="font-serif text-4xl"
+                  style={{ color: 'var(--v2-accent)' }}
+                >
+                  {step.step}
+                </span>
+                <p className="v2-mono text-[10px] mt-1">{code}</p>
+                <h3 className="font-serif text-xl mt-2">{step.title}</h3>
+                <p className="text-[var(--v2-muted)] mt-2">{step.detail}</p>
+              </div>
+              <div className="w-1/2" />
+              <div
+                className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full"
+                style={{ backgroundColor: 'var(--v2-accent)' }}
+              />
+            </div>
+          </Reveal>
+        );
+      })}
+    </div>
+  );
+};
 
 export const FaqPanel = () => {
   const [open, setOpen] = useState<number | null>(null);
   const reduced = useReducedMotion();
   return (
     <>
-      <SectionBar title="Questions" id="faq" />
-      {faqs.map((faq, i) => {
-        const isOpen = open === i;
-        return (
-          <div key={faq.q} style={rowBorder}>
-            <button
-              type="button"
-              onClick={() => setOpen(isOpen ? null : i)}
-              aria-expanded={isOpen}
-              className="w-full flex items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-white/[0.025] focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]"
-            >
-              <Plus
-                className={`w-3.5 h-3.5 shrink-0 transition-transform ${isOpen ? 'rotate-45' : ''}`}
-                style={{ color: isOpen ? 'var(--v2-accent)' : 'var(--v2-dim)' }}
-              />
-              <span
-                className={`${titleCls} text-[15px]`}
-                style={{ color: isOpen ? 'var(--v2-text)' : 'var(--v2-muted)' }}
+      <div className="border-t border-[var(--v2-line)]">
+        <div className="max-w-6xl mx-auto px-6 py-3 flex items-baseline justify-between">
+          <h2 className="font-serif-editorial text-[18px]" style={{ color: 'var(--v2-text)', lineHeight: 1.15 }}>
+            <span className="v2-mono mr-3 text-[13px]" style={{ color: 'var(--v2-accent)', fontStyle: 'normal' }}>
+              {'\u00A7'}
+            </span>
+            SYS FAQ
+          </h2>
+        </div>
+        {faqs.map((faq, i) => {
+          const isOpen = open === i;
+          return (
+            <div key={faq.q} style={{ borderBottom: '1px solid var(--v2-line)' }}>
+              <button
+                type="button"
+                onClick={() => setOpen(isOpen ? null : i)}
+                aria-expanded={isOpen}
+                className="w-full flex items-center gap-3 px-6 py-3 text-left transition-colors hover:bg-white/[0.025] focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]"
               >
-                {faq.q}
-              </span>
-            </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  key="answer"
-                  initial={reduced ? false : { height: 0, opacity: 0 }}
-                  animate={reduced ? undefined : { height: 'auto', opacity: 1 }}
-                  exit={reduced ? undefined : { height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                  style={{ overflow: 'hidden' }}
+                <Plus
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform ${isOpen ? 'rotate-45' : ''}`}
+                  style={{ color: isOpen ? 'var(--v2-accent)' : 'var(--v2-dim)' }}
+                />
+                <span
+                  className="v2-mono text-[13px]"
+                  style={{ color: isOpen ? 'var(--v2-text)' : 'var(--v2-muted)' }}
                 >
-                  <p
-                    className={`${bodyCls} max-w-[64ch] px-5 pb-4 pl-[2.9rem]`}
-                    style={{ color: 'var(--v2-muted)' }}
+                  {faq.q}
+                </span>
+              </button>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    key="answer"
+                    initial={reduced ? false : { height: 0, opacity: 0 }}
+                    animate={reduced ? undefined : { height: 'auto', opacity: 1 }}
+                    exit={reduced ? undefined : { height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: EASE }}
+                    style={{ overflow: 'hidden' }}
                   >
-                    {faq.a}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        );
-      })}
+                    <p className="font-serif text-[15px] px-6 pb-4 pl-[2.9rem] leading-relaxed" style={{ color: 'var(--v2-muted)' }}>
+                      {faq.a}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
+      </div>
     </>
   );
 };
 
 export const EducationPanel = () => (
-  <>
-    <SectionBar title="Education" id="education" />
-    <div className="px-5 py-4" style={rowBorder}>
-      <div className="flex items-baseline justify-between gap-3 mb-2">
-        <span className="text-[14.5px] font-bold tracking-tight" style={{ color: 'var(--v2-text)' }}>
-          {education.degree}
-        </span>
-        <Mono dim className="shrink-0">
-          {education.period}
-        </Mono>
+  <div className="border-t border-[var(--v2-line)]">
+    <div className="max-w-6xl mx-auto px-6 py-6">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
+        <Mono dim>EDU</Mono>
+        <span className="w-px h-3" style={{ backgroundColor: 'var(--v2-line)' }} />
+        <span className="v2-mono text-[13px]" style={{ color: 'var(--v2-text)' }}>BCA</span>
+        <span className="w-px h-3" style={{ backgroundColor: 'var(--v2-line)' }} />
+        <span className="v2-mono text-[13px]" style={{ color: 'var(--v2-text)' }}>RNS First Grade College</span>
+        <span className="w-px h-3" style={{ backgroundColor: 'var(--v2-line)' }} />
+        <Mono dim>CGPA 8.35</Mono>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <GraduationCap className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--v2-dim)' }} />
-        <span className="text-[13px]" style={{ color: 'var(--v2-muted)' }}>
-          {education.institution}
-        </span>
-        <Tag tone="accent">{education.score}</Tag>
+      <div className="flex flex-wrap gap-2">
+        {courses.map((course) => (
+          <span key={course.name} className="v2-mono text-[10px] px-2 py-1 border border-[var(--v2-line)]" style={{ color: 'var(--v2-muted)' }}>
+            {course.name}
+          </span>
+        ))}
       </div>
     </div>
-
-    <div className="px-5 py-2" style={bandStyle}>
-      <Mono>courses</Mono>
-    </div>
-    {courses.map((course) => (
-      <div
-        key={course.name}
-        className="px-5 py-2.5 flex items-baseline justify-between gap-3 transition-colors hover:bg-white/[0.02]"
-        style={rowBorder}
-      >
-        <span className="text-[13px]" style={{ color: 'var(--v2-text)' }}>
-          {course.name}
-        </span>
-        <Mono dim className="shrink-0 truncate">
-          {course.issuer}
-        </Mono>
-      </div>
-    ))}
-  </>
+  </div>
 );

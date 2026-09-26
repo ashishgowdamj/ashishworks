@@ -3,11 +3,9 @@ import { Nav } from '@/components/v2/Nav';
 import { Hero } from '@/components/v2/Masthead';
 import WorkShowcase from '@/components/v2/WorkShowcase';
 import {
-  NowPanel,
-  ExperiencePanel,
-  StackPanel,
-  ProcessPanel,
-  ServicesPanel,
+  AboutPanel,
+  StackStrip,
+  ProcessTimeline,
   FaqPanel,
   EducationPanel,
 } from '@/components/v2/Panels';
@@ -18,11 +16,9 @@ const Index = () => (
     <Nav />
     <section id="home"><Hero /></section>
     <section id="work" className="scroll-mt-20"><WorkShowcase /></section>
-    <NowPanel />
-    <section id="about" className="scroll-mt-20"><ExperiencePanel /></section>
-    <StackPanel />
-    <ProcessPanel />
-    <ServicesPanel />
+    <AboutPanel />
+    <StackStrip />
+    <ProcessTimeline />
     <FaqPanel />
     <EducationPanel />
     <section id="contact" className="scroll-mt-20"><ContactPanel /></section>
