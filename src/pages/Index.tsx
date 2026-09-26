@@ -1,7 +1,7 @@
 import React from 'react';
 import { Nav } from '@/components/v2/Nav';
 import { Hero } from '@/components/v2/Masthead';
-import WorkList from '@/components/v2/WorkList';
+import WorkShowcase from '@/components/v2/WorkShowcase';
 import {
   NowPanel,
   ExperiencePanel,
@@ -17,7 +17,7 @@ const Index = () => (
   <div className="v2-root" style={{ background: 'var(--v2-ink)' }}>
     <Nav />
     <section id="home"><Hero /></section>
-    <WorkList />
+    <WorkShowcase />
     <NowPanel />
     <ExperiencePanel />
     <StackPanel />
