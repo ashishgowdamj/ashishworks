@@ -6,7 +6,7 @@ const Hero = () => {
   const reduced = useReducedMotion();
 
   return (
-    <div className="py-20 sm:py-24">
+    <div>
       <motion.div
         className="flex flex-col items-start"
         variants={stagger(0.1, 0.09)}

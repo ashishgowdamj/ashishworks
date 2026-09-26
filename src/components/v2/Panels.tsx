@@ -44,15 +44,18 @@ export const StackStrip = () => (
 
 export const ProcessTimeline = () => {
   return (
-    <div className="relative">
-      <div className="absolute left-[7px] top-0 bottom-0 w-px bg-[var(--v2-line)]" />
+    <div>
       {process.map((step, i) => {
         const code = `stage:${step.title.split(' ')[0].toLowerCase()}`;
+        const isLast = i === process.length - 1;
         return (
           <Reveal key={step.step} delay={i * 0.05}>
-            <div className="relative flex items-start gap-6 pb-8">
+            <div className={`relative flex items-start gap-6 ${isLast ? '' : 'pb-8'}`}>
+              {!isLast && (
+                <div className="absolute left-[7px] top-[15px] bottom-0 w-px bg-[var(--v2-line)]" />
+              )}
               <div
-                className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2"
+                className="absolute left-0 top-0 w-[15px] h-[15px] rounded-full border-2"
                 style={{ borderColor: 'var(--v2-accent)', background: 'var(--v2-ink)' }}
               />
               <div className="pl-8">
@@ -99,7 +102,7 @@ export const FaqPanel = () => {
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-center gap-3 px-6 py-3 text-left transition-colors hover:bg-white/[0.025] focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]"
+                  className="w-full flex items-center gap-3 py-3 text-left transition-colors hover:bg-white/[0.025] focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]"
                 >
                   <Plus
                     className={`w-3.5 h-3.5 shrink-0 transition-transform ${isOpen ? 'rotate-45' : ''}`}
@@ -122,7 +125,7 @@ export const FaqPanel = () => {
                       transition={{ duration: 0.3, ease: EASE }}
                       style={{ overflow: 'hidden' }}
                     >
-                      <p className="font-normal text-[14px] px-6 pb-4 pl-[2.9rem] leading-relaxed" style={{ color: 'var(--v2-muted)' }}>
+                      <p className="font-normal text-[14px] pb-4 pl-[1.65rem] leading-relaxed" style={{ color: 'var(--v2-muted)' }}>
                         {faq.a}
                       </p>
                     </motion.div>
