@@ -12,20 +12,17 @@ const DOT: Record<Project['status'], string> = {
 const IssueRow = ({ project, index }: { project: Project; index: number }) => {
   const link = Boolean(project.link);
   const className = [
-    'group flex items-center gap-4 py-3 border-b border-[var(--v2-line-soft)]',
-    'hover:bg-white/[0.02] transition-colors rounded outline-none',
+    'group flex items-center gap-4 py-3 border-b border-[var(--v2-line-soft)] rounded outline-none',
+    link ? 'hover:bg-white/[0.02] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]' : '',
     index % 2 === 1 ? 'bg-white/[0.015]' : '',
-    link ? 'focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]' : '',
   ]
     .filter(Boolean)
     .join(' ');
 
   const body = (
     <>
-      <span
-        aria-hidden
-        className={`w-2 h-2 rounded-full shrink-0 ${DOT[project.status]}`}
-      />
+      <span className={`w-2 h-2 rounded-full shrink-0 ${DOT[project.status]}`} />
+      <span className="sr-only">{project.status}</span>
       <span
         className="font-sans font-semibold text-sm flex-1 min-w-0 truncate"
         style={{ color: 'var(--v2-text)' }}
@@ -50,12 +47,14 @@ const IssueRow = ({ project, index }: { project: Project; index: number }) => {
           ))}
         </span>
       )}
-      {link && (
+      {link ? (
         <ArrowUpRight
           aria-hidden
           className="w-4 h-4 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
           style={{ color: 'var(--v2-accent)' }}
         />
+      ) : (
+        <span aria-hidden className="w-4 h-4 shrink-0" />
       )}
     </>
   );
