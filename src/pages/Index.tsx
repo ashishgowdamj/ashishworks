@@ -17,15 +17,15 @@ const Index = () => (
   <div className="v2-root" style={{ background: 'var(--v2-ink)' }}>
     <Nav />
     <section id="home"><Hero /></section>
-    <WorkShowcase />
+    <section id="work" className="scroll-mt-20"><WorkShowcase /></section>
     <NowPanel />
-    <ExperiencePanel />
+    <section id="about" className="scroll-mt-20"><ExperiencePanel /></section>
     <StackPanel />
     <ProcessPanel />
     <ServicesPanel />
     <FaqPanel />
     <EducationPanel />
-    <ContactPanel />
+    <section id="contact" className="scroll-mt-20"><ContactPanel /></section>
     <FooterBar />
   </div>
 );
