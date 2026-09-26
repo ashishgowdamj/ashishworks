@@ -131,6 +131,10 @@
   overflow-x: hidden;
 }
 
+.v2-root section {
+  scroll-margin-top: 5rem;
+}
+
 .v2-mono {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
