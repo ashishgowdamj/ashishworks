@@ -25,8 +25,8 @@ export const AboutPanel = () => (
 );
 
 export const StackStrip = () => (
-  <div className="border-t border-b border-[var(--v2-line)] py-8">
-    <div className="max-w-6xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-4">
+  <section id="stack" className="border-t border-b border-[var(--v2-line)] py-8">
+    <div className="max-w-6xl mx-auto px-6 flex flex-wrap overflow-x-auto sm:overflow-visible items-center justify-center gap-x-12 gap-y-4">
       {stack.flatMap((group) => group.items).map((item) => (
         <div key={item.name} className="text-center">
           <p className="v2-mono text-sm font-medium" style={{ color: 'var(--v2-text)' }}>
@@ -38,13 +38,12 @@ export const StackStrip = () => (
         </div>
       ))}
     </div>
-  </div>
+  </section>
 );
 
 export const ProcessTimeline = () => {
-  const reduced = useReducedMotion();
   return (
-    <div className="relative">
+    <section id="process" className="relative">
       <div className="absolute left-1/2 top-0 bottom-0 w-px bg-[var(--v2-line)]" />
       {process.map((step, i) => {
         const isLeft = i % 2 === 0;
@@ -74,7 +73,7 @@ export const ProcessTimeline = () => {
           </Reveal>
         );
       })}
-    </div>
+    </section>
   );
 };
 
@@ -82,7 +81,7 @@ export const FaqPanel = () => {
   const [open, setOpen] = useState<number | null>(null);
   const reduced = useReducedMotion();
   return (
-    <>
+    <section id="faq">
       <div className="border-t border-[var(--v2-line)]">
         <div className="max-w-6xl mx-auto px-6 py-3 flex items-baseline justify-between">
           <h2 className="font-serif-editorial text-[18px]" style={{ color: 'var(--v2-text)', lineHeight: 1.15 }}>
@@ -95,67 +94,73 @@ export const FaqPanel = () => {
         {faqs.map((faq, i) => {
           const isOpen = open === i;
           return (
-            <div key={faq.q} style={{ borderBottom: '1px solid var(--v2-line)' }}>
-              <button
-                type="button"
-                onClick={() => setOpen(isOpen ? null : i)}
-                aria-expanded={isOpen}
-                className="w-full flex items-center gap-3 px-6 py-3 text-left transition-colors hover:bg-white/[0.025] focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]"
-              >
-                <Plus
-                  className={`w-3.5 h-3.5 shrink-0 transition-transform ${isOpen ? 'rotate-45' : ''}`}
-                  style={{ color: isOpen ? 'var(--v2-accent)' : 'var(--v2-dim)' }}
-                />
-                <span
-                  className="v2-mono text-[13px]"
-                  style={{ color: isOpen ? 'var(--v2-text)' : 'var(--v2-muted)' }}
+            <Reveal key={faq.q} delay={i * 0.05}>
+              <div style={{ borderBottom: '1px solid var(--v2-line)' }}>
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center gap-3 px-6 py-3 text-left transition-colors hover:bg-white/[0.025] focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]"
                 >
-                  {faq.q}
-                </span>
-              </button>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    key="answer"
-                    initial={reduced ? false : { height: 0, opacity: 0 }}
-                    animate={reduced ? undefined : { height: 'auto', opacity: 1 }}
-                    exit={reduced ? undefined : { height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: EASE }}
-                    style={{ overflow: 'hidden' }}
+                  <Plus
+                    className={`w-3.5 h-3.5 shrink-0 transition-transform ${isOpen ? 'rotate-45' : ''}`}
+                    style={{ color: isOpen ? 'var(--v2-accent)' : 'var(--v2-dim)' }}
+                  />
+                  <span
+                    className="v2-mono text-[13px]"
+                    style={{ color: isOpen ? 'var(--v2-text)' : 'var(--v2-muted)' }}
                   >
-                    <p className="font-serif text-[15px] px-6 pb-4 pl-[2.9rem] leading-relaxed" style={{ color: 'var(--v2-muted)' }}>
-                      {faq.a}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+                    {faq.q}
+                  </span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="answer"
+                      initial={reduced ? false : { height: 0, opacity: 0 }}
+                      animate={reduced ? undefined : { height: 'auto', opacity: 1 }}
+                      exit={reduced ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: EASE }}
+                      style={{ overflow: 'hidden' }}
+                    >
+                      <p className="font-serif text-[15px] px-6 pb-4 pl-[2.9rem] leading-relaxed" style={{ color: 'var(--v2-muted)' }}>
+                        {faq.a}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </Reveal>
           );
         })}
       </div>
-    </>
+    </section>
   );
 };
 
 export const EducationPanel = () => (
-  <div className="border-t border-[var(--v2-line)]">
-    <div className="max-w-6xl mx-auto px-6 py-6">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
-        <Mono dim>EDU</Mono>
-        <span className="w-px h-3" style={{ backgroundColor: 'var(--v2-line)' }} />
-        <span className="v2-mono text-[13px]" style={{ color: 'var(--v2-text)' }}>BCA</span>
-        <span className="w-px h-3" style={{ backgroundColor: 'var(--v2-line)' }} />
-        <span className="v2-mono text-[13px]" style={{ color: 'var(--v2-text)' }}>RNS First Grade College</span>
-        <span className="w-px h-3" style={{ backgroundColor: 'var(--v2-line)' }} />
-        <Mono dim>CGPA 8.35</Mono>
+  <section id="edu">
+    <Reveal delay={0.2}>
+      <div className="border-t border-[var(--v2-line)]">
+        <div className="max-w-6xl mx-auto px-6 py-6">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
+            <Mono dim>EDU</Mono>
+            <span className="w-px h-3" style={{ backgroundColor: 'var(--v2-line)' }} />
+            <span className="v2-mono text-[13px]" style={{ color: 'var(--v2-text)' }}>BCA</span>
+            <span className="w-px h-3" style={{ backgroundColor: 'var(--v2-line)' }} />
+            <span className="v2-mono text-[13px]" style={{ color: 'var(--v2-text)' }}>RNS First Grade College</span>
+            <span className="w-px h-3" style={{ backgroundColor: 'var(--v2-line)' }} />
+            <Mono dim>CGPA 8.35</Mono>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {courses.map((course) => (
+              <span key={course.name} className="v2-mono text-[10px] px-2 py-1 border border-[var(--v2-line)]" style={{ color: 'var(--v2-muted)' }}>
+                {course.name}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
-      <div className="flex flex-wrap gap-2">
-        {courses.map((course) => (
-          <span key={course.name} className="v2-mono text-[10px] px-2 py-1 border border-[var(--v2-line)]" style={{ color: 'var(--v2-muted)' }}>
-            {course.name}
-          </span>
-        ))}
-      </div>
-    </div>
-  </div>
+    </Reveal>
+  </section>
 );

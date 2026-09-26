@@ -21,7 +21,7 @@ const Index = () => (
     <ProcessTimeline />
     <FaqPanel />
     <EducationPanel />
-    <section id="contact" className="scroll-mt-20"><ContactPanel /></section>
+    <section id="contact" className="scroll-mt-20 py-20 sm:py-28 lg:py-36 px-6 sm:px-10 lg:px-20 max-w-6xl mx-auto"><ContactPanel /></section>
     <FooterBar />
   </div>
 );
