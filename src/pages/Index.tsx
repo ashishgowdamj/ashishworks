@@ -1,6 +1,6 @@
 import React from 'react';
-import { Column } from '@/components/v2/primitives';
-import { TopBar, Hero, Links } from '@/components/v2/Masthead';
+import { Nav } from '@/components/v2/Nav';
+import { Hero } from '@/components/v2/Masthead';
 import WorkList from '@/components/v2/WorkList';
 import {
   NowPanel,
@@ -14,22 +14,19 @@ import {
 import { ContactPanel, FooterBar } from '@/components/v2/Closing';
 
 const Index = () => (
-  <div className="v2-root">
-    <Column>
-      <TopBar />
-      <Hero />
-      <Links />
-      <WorkList />
-      <NowPanel />
-      <ExperiencePanel />
-      <StackPanel />
-      <ProcessPanel />
-      <ServicesPanel />
-      <FaqPanel />
-      <EducationPanel />
-      <ContactPanel />
-      <FooterBar />
-    </Column>
+  <div className="v2-root" style={{ background: 'var(--v2-ink)' }}>
+    <Nav />
+    <section id="home"><Hero /></section>
+    <WorkList />
+    <NowPanel />
+    <ExperiencePanel />
+    <StackPanel />
+    <ProcessPanel />
+    <ServicesPanel />
+    <FaqPanel />
+    <EducationPanel />
+    <ContactPanel />
+    <FooterBar />
   </div>
 );
 
