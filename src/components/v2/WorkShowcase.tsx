@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '@/lib/projects';
 import { Mono, SectionBar, Tag } from './primitives';
-import { CountUp, EASE } from './motion';
+import { CountUp, EASE, Reveal, useReducedMotion } from './motion';
 import { motion } from 'framer-motion';
 
 const featured = projects.find((p) => p.title === 'FleetTrack')!;
@@ -10,37 +10,39 @@ const others = projects.filter((p) => p.title !== 'FleetTrack');
 
 const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: number }) => {
   const hasImage = project.image;
+  const reduced = useReducedMotion();
 
   return (
-    <motion.div
-      initial={{ opacity: 0, x: index % 2 === 0 ? 40 : -40 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.55, ease: EASE, delay: index * 0.05 }}
-      className="border border-[var(--v2-line)] rounded-xl p-6 hover:bg-white/[0.02] transition-colors"
-    >
-      {hasImage ? (
-        <div className="rounded-xl overflow-hidden border border-[var(--v2-line)] mb-4">
-          <img src={project.image} alt={project.title} className="w-full h-auto block" loading="lazy" />
+    <Reveal className="border border-[var(--v2-line)] rounded-xl p-6 hover:bg-white/[0.02] transition-colors">
+      <motion.div
+        initial={reduced ? { x: 0, opacity: 1 } : { x: index % 2 === 0 ? 40 : -40 }}
+        whileInView={{ x: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.55, ease: EASE, delay: index * 0.05 }}
+      >
+        {hasImage ? (
+          <div className="rounded-xl overflow-hidden border border-[var(--v2-line)] mb-4">
+            <img src={project.image} alt={project.title} className="w-full h-auto block" loading="lazy" />
+          </div>
+        ) : (
+          <div className="rounded-xl overflow-hidden border border-[var(--v2-line)] mb-4 flex items-center justify-center" style={{ background: 'linear-gradient(to bottom right, var(--v2-panel-raised), var(--v2-panel))', minHeight: 160 }}>
+            <Mono dim>{project.domain}</Mono>
+          </div>
+        )}
+        <h3 className="font-serif text-xl sm:text-2xl mt-1">{project.title}</h3>
+        <Mono dim className="block mt-1">{project.domain}</Mono>
+        <div className="flex flex-wrap gap-1.5 mt-3">
+          {project.tech.slice(0, 3).map((t) => (
+            <Tag key={t}>{t}</Tag>
+          ))}
         </div>
-      ) : (
-        <div className="rounded-lg overflow-hidden border border-[var(--v2-line)] mb-4 flex items-center justify-center" style={{ background: 'linear-gradient(to bottom right, var(--v2-panel-raised), var(--v2-panel))', minHeight: 160 }}>
-          <Mono dim>{project.domain}</Mono>
-        </div>
-      )}
-      <h3 className="font-serif text-xl sm:text-2xl mt-1">{project.title}</h3>
-      <Mono dim className="block mt-1">{project.domain}</Mono>
-      <div className="flex flex-wrap gap-1.5 mt-3">
-        {project.tech.slice(0, 3).map((t) => (
-          <Tag key={t}>{t}</Tag>
-        ))}
-      </div>
-      {project.link && (
-        <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-4 text-sm font-medium" style={{ color: 'var(--v2-accent)' }}>
-          Explore <ArrowUpRight className="w-4 h-4" />
-        </a>
-      )}
-    </motion.div>
+        {project.link && (
+          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-4 text-sm font-medium" style={{ color: 'var(--v2-accent)' }}>
+            Explore <ArrowUpRight className="w-4 h-4" />
+          </a>
+        )}
+      </motion.div>
+    </Reveal>
   );
 };
 

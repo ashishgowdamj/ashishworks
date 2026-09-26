@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
+export { useReducedMotion };
 
 /** Standard easing for the whole site, so nothing feels out of family. */
 export const EASE = [0.22, 1, 0.36, 1] as const;
