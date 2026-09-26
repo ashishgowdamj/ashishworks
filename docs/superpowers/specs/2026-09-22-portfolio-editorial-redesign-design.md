@@ -1,31 +1,22 @@
-# Design Spec: Portfolio Live System Console Redesign
+# Design Spec: Portfolio Linear-Style Redesign
 
 ## 1. Overview & Objectives
-Redesign Ashish Gowda M J's portfolio (`ashishworks`) into a **Live System Console** — a UI that behaves like the real-time systems he actually builds (FleetTrack, telemetry dashboards, tracking systems). The layout shifts from a static stacked single column to an operations console featuring:
-- A persistent, sticky top **Live Bar** with a live UTC clock, status indicators, live vehicle counter, and streaming activity log ticker.
-- A **Left Index Rail** on desktop (`lg+`) with scroll-spy section highlighting (`00/SYSTEM`, `01/SYSTEMS`, `02/LOG`, `03/STACK`, `04/OPS`, `05/CHANNELS`).
-- **00/SYSTEM (Hero)**: Split layout — left editorial statement ("I build *real-time systems*..."), right **Instrument Cluster Card** with live local/UTC clocks, vehicle tally, latency meter, and signal strength visualization.
-- **01/SYSTEMS (WorkList)**: Deployed Systems Registry table layout with operational status badges (`LIVE`, `INTERNAL`, `PERSONAL`) and environment tags (`PROD`, `CORP`, `LAB`), expanding into `// SPEC` detail sheets.
-- **02/LOG (Panels: Now + Experience)**: Shift log time-series layout with live node markers and timestamped history entries.
-- **03/STACK (Panels: Stack)**: Installed Modules grid (`[react] ✓ loaded` with rationale notes).
-- **04/OPS (Panels: Process)**: Deployment Pipeline vertical workflow with staged pipeline codes (`stage:01 validate`).
-- **05/CHANNELS (Panels: Services + FAQ + Contact)**: Capabilities channels, interactive system FAQ, and Uplink Request CTA banner with connection log footer (`session · Bengaluru · uptime 3y+ · sign-off 2026`).
+Redesign `ashishworks` into **Linear.app-style**: ultra-clean, dense, engineering-tool aesthetic. All-sans-serif typography (Inter bold headlines), left-aligned content, compact sections that flow naturally (not full-viewport breathing), a slim left nav rail, Linear-style issue-list rows for work, status badges, and purposeful minimal motion. No decorative animation, no gradients, no glow.
 
 ## 2. Visual Direction & Constraints
-- **Aesthetic**: Swiss-designed operations console. Hairline borders (`border-[var(--v2-line)]`), dark obsidian/charcoal surfaces, faint plotter grid pattern with coordinate markers (`12.9716°N / 77.5946°E`), monospace metadata, editorial serif headlines.
-- **Anti-Slop Rules**: ABSOLUTELY NO green hacker CRT scanlines, NO purple gradients, NO floating blur glass, NO glowing neon. Quiet, precise, high-contrast, publication-grade.
-- **Color Palette**:
-  - Obsidian `#09090b` (`--v2-ink`), Charcoal `#0f1015` (`--v2-panel`).
-  - Warm Amber `#f59e0b` (`--v2-accent`) with subtle tint `rgba(245, 158, 11, 0.12)` (`--v2-accent-dim`).
-  - Hairlines `#27272a` (`--v2-line`), Soft hairlines `#18181b` (`--v2-line-soft`).
-  - Text: Paper white `#f4f4f5` (`--v2-text`), Slate `#a1a1aa` (`--v2-muted`), Dim `#71717a` (`--v2-dim`).
-- **Typography**: Display headers in `Instrument Serif` (`font-serif` / `.font-serif-editorial`), body in `Inter`, metadata/readouts in `JetBrains Mono` (`.v2-mono`).
+- **Aesthetic**: Linear.app / engineering tool. Dense, efficient, fast, authoritative. Left-aligned.
+- **Typography**: ALL sans-serif (`Inter`) — no serif. Hero headline `font-extrabold text-4xl sm:text-5xl lg:text-6xl` tight tracking, left-aligned. Body `font-normal`. Mono metadata `v2-mono` for dates/domains/tags.
+- **Color Palette**: Deep dark `#09090b` (`--v2-ink`), `#0f0f12` (`--v2-panel`), warm amber `#f59e0b` (`--v2-accent`), `rgba(245,158,11,0.12)` (`--v2-accent-dim`), hairline `#27272a`, text `#f4f4f5`, muted `#a1a1aa`, dim `#71717a`. Linear uses bright accent; keep warm amber per user's choice.
+- **Layout**: Left-aligned. Slim left nav rail (`lg:w-56`) with logo + mono section index (`01 work 02 stack 03...`). Content flows in a centered max-width column (`max-w-3xl`) or full-width with tight padding. Sections are NOT full-viewport — they flow naturally with `py-16 sm:py-20` spacing.
+- **Anti-slop**: NO gradients (except intentional ambient), NO glow, NO glass, NO neon, NO bouncing/rolling animations. Hairline borders. Motion is purposeful (fades/slides) and respects reduced motion.
 
 ## 3. Structural Layout & Components
-- `src/components/v2/LiveBar.tsx`: Sticky top console header with live ticking UTC clock, `● AVAILABLE` pulse, vehicle count, latency, and log ticker.
-- `src/components/v2/Rail.tsx`: Fixed left navigation rail (`00` to `05`) with IntersectionObserver section tracking.
-- `src/components/v2/Masthead.tsx`: Redesigned Hero split layout + Instrument Cluster Card.
-- `src/components/v2/WorkList.tsx`: Deployed Systems Registry table + detail sheet.
-- `src/components/v2/Panels.tsx`: Shift Log, Installed Modules, Deployment Pipeline, Capabilities, System FAQ.
-- `src/components/v2/Closing.tsx`: Uplink Request contact banner + Connection Log footer.
-- `src/index.css`: Plotter grid background, pulse animation, ticker keyframes.
+- **Left nav rail** (`Nav.tsx`): Fixed left on `lg+`, logo `ashish` + mono section index items (`01 work`, `02 stack`, `03 about`, `04 contact`) with active highlight (amber dot). Collapses to a top bar on mobile. Scroll-spy via IntersectionObserver.
+- **Hero** (`Masthead.tsx`): Massive all-sans bold headline (`I build real-time systems.`) left-aligned + subhead + CTA `Explore →`. Compact. Not full-viewport hero — just a strong opening section.
+- **Work** (`WorkShowcase.tsx`): Linear-style **issue-list rows**. Each project = a clean row: status badge (`LIVE`/`INTERNAL`/`PERSONAL`), title (bold), domain (mono small), year, tech tags, `→` arrow. Alternating subtle `bg-white/[0.02]` stripes. Compact padding. No cards, no product-grid — a clean list like Linear's issues.
+- **About** (`Panels.tsx`): One-line statement, compact section.
+- **Stack** (`Panels.tsx`): Horizontal mono spec strip — compact tags.
+- **Process** (`Panels.tsx`): Vertical numbered steps — compact, tight.
+- **Contact** (`Closing.tsx`): Clean CTA + hairline chips. Minimal.
+- **Footer**: Mono minimal.
+- **No ambient glow, no scroll-hint bounce, no continuous CSS animations.**
