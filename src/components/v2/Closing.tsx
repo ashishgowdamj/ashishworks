@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Download, Linkedin, Mail, Phone } from 'lucide-react';
-import { profile, quickStats, now } from '@/lib/content';
+import { profile, quickStats } from '@/lib/content';
 import { Mono } from './primitives';
 import { CountUp, Reveal } from './motion';
 
