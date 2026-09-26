@@ -1,85 +1,100 @@
-import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { projects } from '@/lib/projects';
-import { Mono, SectionBar, Tag } from './primitives';
-import { CountUp, EASE, Reveal, useReducedMotion } from './motion';
-import { motion } from 'framer-motion';
+import { projects, type Project } from '@/lib/projects';
+import { Tag } from './primitives';
+import { Reveal } from './motion';
 
-const featured = projects.find((p) => p.title === 'FleetTrack')!;
-const others = projects.filter((p) => p.title !== 'FleetTrack');
+const DOT: Record<Project['status'], string> = {
+  live: 'bg-[var(--v2-accent)]',
+  internal: 'bg-[var(--v2-muted)]',
+  personal: 'bg-[var(--v2-dim)]',
+};
 
-const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: number }) => {
-  const hasImage = project.image;
-  const reduced = useReducedMotion();
+const IssueRow = ({ project, index }: { project: Project; index: number }) => {
+  const link = Boolean(project.link);
+  const className = [
+    'group flex items-center gap-4 py-3 border-b border-[var(--v2-line-soft)]',
+    'hover:bg-white/[0.02] transition-colors rounded outline-none',
+    index % 2 === 1 ? 'bg-white/[0.015]' : '',
+    link ? 'focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
-  return (
-    <Reveal className="border border-[var(--v2-line)] rounded-xl p-6 hover:bg-white/[0.02] transition-colors">
-      <motion.div
-        initial={reduced ? { x: 0, opacity: 1 } : { x: index % 2 === 0 ? 40 : -40 }}
-        whileInView={{ x: 0 }}
-        viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.55, ease: EASE, delay: index * 0.05 }}
+  const body = (
+    <>
+      <span
+        aria-hidden
+        className={`w-2 h-2 rounded-full shrink-0 ${DOT[project.status]}`}
+      />
+      <span
+        className="font-sans font-semibold text-sm flex-1 min-w-0 truncate"
+        style={{ color: 'var(--v2-text)' }}
       >
-        {hasImage ? (
-          <div className="rounded-xl overflow-hidden border border-[var(--v2-line)] mb-4">
-            <img src={project.image} alt={project.title} className="w-full h-auto block" loading="lazy" />
-          </div>
-        ) : (
-          <div className="rounded-xl overflow-hidden border border-[var(--v2-line)] mb-4 flex items-center justify-center" style={{ backgroundColor: 'var(--v2-panel)', minHeight: 160 }}>
-            <Mono dim>{project.domain}</Mono>
-          </div>
-        )}
-        <h3 className="font-sans font-semibold text-xl sm:text-2xl mt-1">{project.title}</h3>
-        <Mono dim className="block mt-1">{project.domain}</Mono>
-        <div className="flex flex-wrap gap-1.5 mt-3">
-          {project.tech.slice(0, 3).map((t) => (
-            <Tag key={t}>{t}</Tag>
+        {project.title}
+      </span>
+      <span
+        className="v2-mono text-[10px] hidden sm:block shrink-0"
+        style={{ color: 'var(--v2-dim)' }}
+      >
+        {project.domain}
+      </span>
+      <span className="v2-mono text-[10px] shrink-0" style={{ color: 'var(--v2-dim)' }}>
+        {project.year}
+      </span>
+      {project.tech.length > 0 && (
+        <span className="hidden lg:flex items-center gap-1.5">
+          {project.tech.slice(0, 2).map((t) => (
+            <Tag key={t} tone="neutral">
+              {t}
+            </Tag>
           ))}
-        </div>
-        {project.link && (
-          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-4 text-sm font-medium focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-accent)' }}>
-            Explore <ArrowUpRight className="w-4 h-4" />
-          </a>
-        )}
-      </motion.div>
-    </Reveal>
+        </span>
+      )}
+      {link && (
+        <ArrowUpRight
+          aria-hidden
+          className="w-4 h-4 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+          style={{ color: 'var(--v2-accent)' }}
+        />
+      )}
+    </>
   );
+
+  if (link) {
+    return (
+      <a
+        href={project.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {body}
+      </a>
+    );
+  }
+
+  return <div className={className}>{body}</div>;
 };
 
 const WorkShowcase = () => (
-  <>
-    <SectionBar title="Work" />
+  <div>
+    <div className="flex items-baseline justify-between gap-4 mb-4">
+      <h2 className="font-sans font-extrabold text-2xl" style={{ color: 'var(--v2-text)' }}>
+        Work
+      </h2>
+      <span className="v2-mono text-xs" style={{ color: 'var(--v2-dim)' }}>
+        {projects.length} projects
+      </span>
+    </div>
 
-    <section className="relative min-h-[80vh] flex items-center">
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-20 w-full grid lg:grid-cols-2 gap-10 items-center">
-        <div className="rounded-xl overflow-hidden border border-[var(--v2-line)]">
-          <img src="/work/fleettrack-login.png" alt="FleetTrack" className="w-full h-auto" />
-        </div>
-        <div>
-          <Mono dim>REAL-TIME · 2025</Mono>
-          <h2 className="font-sans font-extrabold text-3xl sm:text-5xl mt-3">FleetTrack</h2>
-          <p className="text-[var(--v2-muted)] mt-3">Real-time tracking console for a live vehicle fleet.</p>
-          <div className="flex gap-8 mt-4">
-            <span className="font-sans font-extrabold text-2xl" style={{ color: 'var(--v2-accent)' }}><CountUp value="2,000+" /> vehicles</span>
-            <span className="font-sans font-extrabold text-2xl" style={{ color: 'var(--v2-accent)' }}><CountUp value="<200ms" /> latency</span>
-          </div>
-          <a href={featured.link || '#'} className="inline-flex items-center gap-1.5 mt-6 text-sm font-medium focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-accent)' }}>
-            Explore <ArrowUpRight className="w-4 h-4" />
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section className="py-20 sm:py-28">
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8">
-          {others.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
-          ))}
-        </div>
-      </div>
-    </section>
-  </>
+    <div className="border-t border-[var(--v2-line)]">
+      {projects.map((project, i) => (
+        <Reveal key={project.title} delay={Math.min(i * 0.03, 0.3)}>
+          <IssueRow project={project} index={i} />
+        </Reveal>
+      ))}
+    </div>
+  </div>
 );
 
 export default WorkShowcase;
