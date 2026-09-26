@@ -29,7 +29,7 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
             <Mono dim>{project.domain}</Mono>
           </div>
         )}
-        <h3 className="font-serif text-xl sm:text-2xl mt-1">{project.title}</h3>
+        <h3 className="font-sans font-semibold text-xl sm:text-2xl mt-1">{project.title}</h3>
         <Mono dim className="block mt-1">{project.domain}</Mono>
         <div className="flex flex-wrap gap-1.5 mt-3">
           {project.tech.slice(0, 3).map((t) => (
@@ -57,11 +57,11 @@ const WorkShowcase = () => (
         </div>
         <div>
           <Mono dim>REAL-TIME · 2025</Mono>
-          <h2 className="font-serif text-3xl sm:text-5xl mt-3">FleetTrack</h2>
+          <h2 className="font-sans font-extrabold text-3xl sm:text-5xl mt-3">FleetTrack</h2>
           <p className="text-[var(--v2-muted)] mt-3">Real-time tracking console for a live vehicle fleet.</p>
           <div className="flex gap-8 mt-4">
-            <span className="font-serif text-2xl" style={{ color: 'var(--v2-accent)' }}><CountUp value="2,000+" /> vehicles</span>
-            <span className="font-serif text-2xl" style={{ color: 'var(--v2-accent)' }}><CountUp value="<200ms" /> latency</span>
+            <span className="font-sans font-extrabold text-2xl" style={{ color: 'var(--v2-accent)' }}><CountUp value="2,000+" /> vehicles</span>
+            <span className="font-sans font-extrabold text-2xl" style={{ color: 'var(--v2-accent)' }}><CountUp value="<200ms" /> latency</span>
           </div>
           <a href={featured.link || '#'} className="inline-flex items-center gap-1.5 mt-6 text-sm font-medium focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)]" style={{ color: 'var(--v2-accent)' }}>
             Explore <ArrowUpRight className="w-4 h-4" />

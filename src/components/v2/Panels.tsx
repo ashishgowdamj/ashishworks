@@ -12,23 +12,24 @@ import { Mono } from './primitives';
 import { EASE, Reveal } from './motion';
 
 export const AboutPanel = () => (
-  <section id="about" className="min-h-[60vh] flex items-center">
-    <div className="max-w-3xl mx-auto px-6 text-center">
-      <p className="font-serif text-2xl sm:text-4xl" style={{ color: 'var(--v2-text)' }}>
-        Shipping real-time systems for teams that need them.
-      </p>
-      <p className="text-[var(--v2-muted)] mt-4">
-        Currently at Dhanvith Ventures, building products that live behind a login — and running Vortex Lane on the side.
-      </p>
-    </div>
-  </section>
+  <div>
+    <p
+      className="font-sans font-extrabold text-2xl sm:text-3xl tracking-tight"
+      style={{ color: 'var(--v2-text)' }}
+    >
+      Shipping real-time systems for teams that need them.
+    </p>
+    <p className="font-normal text-base mt-4 max-w-xl" style={{ color: 'var(--v2-muted)' }}>
+      Currently at Dhanvith Ventures, building products that live behind a login — and running Vortex Lane on the side.
+    </p>
+  </div>
 );
 
 export const StackStrip = () => (
-  <section id="stack" className="border-t border-b border-[var(--v2-line)] py-8">
-    <div className="max-w-6xl mx-auto px-6 flex flex-wrap overflow-x-auto sm:overflow-visible items-center justify-center gap-x-12 gap-y-4">
+  <div className="border-t border-b border-[var(--v2-line)] py-8">
+    <div className="flex flex-wrap items-start justify-start gap-x-10 gap-y-4">
       {stack.flatMap((group) => group.items).map((item) => (
-        <div key={item.name} className="text-center">
+        <div key={item.name}>
           <p className="v2-mono text-sm font-medium" style={{ color: 'var(--v2-text)' }}>
             {item.name}
           </p>
@@ -38,42 +39,40 @@ export const StackStrip = () => (
         </div>
       ))}
     </div>
-  </section>
+  </div>
 );
 
 export const ProcessTimeline = () => {
   return (
-    <section id="process" className="relative">
-      <div className="absolute left-1/2 top-0 bottom-0 w-px bg-[var(--v2-line)]" />
+    <div className="relative">
+      <div className="absolute left-[7px] top-0 bottom-0 w-px bg-[var(--v2-line)]" />
       {process.map((step, i) => {
-        const isLeft = i % 2 === 0;
         const code = `stage:${step.title.split(' ')[0].toLowerCase()}`;
         return (
           <Reveal key={step.step} delay={i * 0.05}>
-            <div
-              className={`relative flex items-center gap-8 ${isLeft ? 'flex-row' : 'flex-row-reverse'}`}
-            >
-              <div className="w-1/2 pr-8 text-right">
+            <div className="relative flex items-start gap-6 pb-8">
+              <div
+                className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2"
+                style={{ borderColor: 'var(--v2-accent)', background: 'var(--v2-ink)' }}
+              />
+              <div className="pl-8">
                 <span
-                  className="font-serif text-4xl"
+                  className="font-sans font-extrabold text-2xl"
                   style={{ color: 'var(--v2-accent)' }}
                 >
                   {step.step}
                 </span>
                 <p className="v2-mono text-[10px] mt-1">{code}</p>
-                <h3 className="font-serif text-xl mt-2">{step.title}</h3>
-                <p className="text-[var(--v2-muted)] mt-2">{step.detail}</p>
+                <h3 className="font-sans font-semibold text-lg mt-1" style={{ color: 'var(--v2-text)' }}>
+                  {step.title}
+                </h3>
+                <p className="text-[var(--v2-muted)] mt-1 text-sm max-w-xl">{step.detail}</p>
               </div>
-              <div className="w-1/2" />
-              <div
-                className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full"
-                style={{ backgroundColor: 'var(--v2-accent)' }}
-              />
             </div>
           </Reveal>
         );
       })}
-    </section>
+    </div>
   );
 };
 
@@ -81,11 +80,11 @@ export const FaqPanel = () => {
   const [open, setOpen] = useState<number | null>(null);
   const reduced = useReducedMotion();
   return (
-    <section id="faq">
+    <div>
       <div className="border-t border-[var(--v2-line)]">
-        <div className="max-w-6xl mx-auto px-6 py-3 flex items-baseline justify-between">
-          <h2 className="font-serif-editorial text-[18px]" style={{ color: 'var(--v2-text)', lineHeight: 1.15 }}>
-            <span className="v2-mono mr-3 text-[13px]" style={{ color: 'var(--v2-accent)', fontStyle: 'normal' }}>
+        <div className="py-3 flex items-baseline justify-between">
+          <h2 className="font-sans font-semibold text-[15px]" style={{ color: 'var(--v2-text)', lineHeight: 1.15 }}>
+            <span className="v2-mono mr-3 text-[13px]" style={{ color: 'var(--v2-accent)' }}>
               {'\u00A7'}
             </span>
             SYS FAQ
@@ -123,7 +122,7 @@ export const FaqPanel = () => {
                       transition={{ duration: 0.3, ease: EASE }}
                       style={{ overflow: 'hidden' }}
                     >
-                      <p className="font-serif text-[15px] px-6 pb-4 pl-[2.9rem] leading-relaxed" style={{ color: 'var(--v2-muted)' }}>
+                      <p className="font-normal text-[14px] px-6 pb-4 pl-[2.9rem] leading-relaxed" style={{ color: 'var(--v2-muted)' }}>
                         {faq.a}
                       </p>
                     </motion.div>
@@ -134,15 +133,15 @@ export const FaqPanel = () => {
           );
         })}
       </div>
-    </section>
+    </div>
   );
 };
 
 export const EducationPanel = () => (
-  <section id="edu">
+  <div>
     <Reveal delay={0.2}>
       <div className="border-t border-[var(--v2-line)]">
-        <div className="max-w-6xl mx-auto px-6 py-6">
+        <div className="py-6">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
             <Mono dim>EDU</Mono>
             <span className="w-px h-3" style={{ backgroundColor: 'var(--v2-line)' }} />
@@ -162,5 +161,5 @@ export const EducationPanel = () => (
         </div>
       </div>
     </Reveal>
-  </section>
+  </div>
 );

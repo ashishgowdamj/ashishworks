@@ -1,70 +1,50 @@
-import React from 'react';
-import { ChevronDown } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { EASE, fadeUp, stagger } from './motion';
+import { fadeUp, stagger } from './motion';
 import { profile } from '@/lib/content';
-import { Mono } from './primitives';
 
 const Hero = () => {
   const reduced = useReducedMotion();
 
   return (
-    <div
-      className="min-h-screen relative flex flex-col items-center justify-center px-6 sm:px-10 lg:px-20 bg-gradient-to-b from-[#09090b] via-[#0d0d10] to-[#09090b]"
-      id="home"
-    >
-      <div className="v2-ambient-glow absolute top-[20%] right-[10%]" />
-      <div className="relative z-10 flex flex-col items-center">
-        <motion.div
-          {...(reduced ? { initial: "show", animate: "show" } : { variants: stagger(0.1, 0.09), initial: "hidden", animate: "show" })}
-          className="text-center"
+    <div className="py-20 sm:py-24">
+      <motion.div
+        className="flex flex-col items-start"
+        variants={stagger(0.1, 0.09)}
+        initial={reduced ? false : 'hidden'}
+        animate={reduced ? undefined : 'show'}
+      >
+        <motion.p
+          className="v2-mono text-[11px] uppercase tracking-[0.18em] mb-6"
+          style={{ color: 'var(--v2-accent)' }}
+          variants={fadeUp}
         >
-          <motion.p
-            {...(reduced ? { initial: "show", animate: "show" } : { variants: fadeUp })}
-            className="v2-mono text-[11px] uppercase tracking-[0.18em] mb-6"
+          {profile.name} · {profile.role}
+        </motion.p>
+
+        <h1 className="font-sans font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.05] mb-6">
+          <motion.span variants={fadeUp}>
+            I build <span style={{ color: 'var(--v2-accent)' }}>real-time systems</span>.
+          </motion.span>
+        </h1>
+
+        <motion.p
+          className="font-normal text-base sm:text-lg max-w-xl mb-8"
+          style={{ color: 'var(--v2-muted)' }}
+          variants={fadeUp}
+        >
+          Interfaces people actually run them from.
+        </motion.p>
+
+        <motion.div variants={fadeUp}>
+          <a
+            href="#work"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium outline-none rounded focus-visible:ring-1 focus-visible:ring-[var(--v2-accent)] motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
             style={{ color: 'var(--v2-accent)' }}
           >
-            {profile.name} · {profile.role}
-          </motion.p>
-
-          <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[0.95] mb-6">
-            <motion.span {...(reduced ? { initial: "show", animate: "show" } : { variants: fadeUp })}>
-              I build{' '}
-              <em className="italic" style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}>
-                real-time systems
-              </em>
-              .
-            </motion.span>
-          </h1>
-
-          <motion.p
-            {...(reduced ? { initial: "show", animate: "show" } : { variants: fadeUp })}
-            className="font-sans text-base sm:text-lg leading-relaxed mb-8 max-w-md mx-auto"
-            style={{ color: 'var(--v2-muted)' }}
-          >
-            Interfaces people actually run them from.
-          </motion.p>
-
-          <motion.div {...(reduced ? { initial: "show", animate: "show" } : { variants: fadeUp })} className="mb-16">
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2 font-sans text-sm tracking-wide"
-              style={{ color: 'var(--v2-accent)' }}
-            >
-              See the work →
-            </a>
-          </motion.div>
+            Explore <span aria-hidden="true">→</span>
+          </a>
         </motion.div>
-
-        <motion.div
-          className="v2-scroll-hint flex flex-col items-center gap-2"
-          {...(reduced ? { initial: { opacity: 1 }, animate: { opacity: 1 } } : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { delay: 1.1, duration: 0.6 } })}
-        >
-          <span className="w-px h-3.5" style={{ backgroundColor: 'var(--v2-line)' }} />
-          <ChevronDown className="w-4 h-4" style={{ color: 'var(--v2-accent)' }} />
-          <Mono dim className="text-[10px]">scroll</Mono>
-        </motion.div>
-      </div>
+      </motion.div>
     </div>
   );
 };

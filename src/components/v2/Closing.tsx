@@ -14,7 +14,7 @@ const chipGhost = `${chip} border border-[var(--v2-line)] bg-white/[0.02] text-[
 export const ContactPanel = () => (
   <div className="flex flex-col items-center text-center py-20 sm:py-28 lg:py-36 px-6 sm:px-10 lg:px-20 max-w-6xl mx-auto">
     <Reveal>
-      <h2 className="font-serif text-3xl sm:text-5xl leading-tight tracking-[-0.01em] mb-6">
+      <h2 className="font-sans font-extrabold text-3xl sm:text-5xl leading-tight tracking-[-0.01em] mb-6">
         Open a channel
       </h2>
       <p className="font-sans text-[13.5px] leading-relaxed mb-8 max-w-[52ch] mx-auto" style={{ color: 'var(--v2-muted)' }}>
@@ -53,7 +53,7 @@ export const ContactPanel = () => (
               i < 2 ? 'border-b border-[var(--v2-line)]' : '',
             ].join(' ')}`}
           >
-            <p className="font-serif text-[26px] leading-none tabular-nums">
+            <p className="font-sans font-extrabold text-[26px] leading-none tabular-nums">
               <CountUp value={stat.value} />
             </p>
             <Mono dim className="block mt-2">

@@ -29,7 +29,7 @@ export const SectionBar = ({
     }}
   >
     <h2
-      className="font-serif-editorial text-[18px]"
+      className="font-sans font-semibold text-[15px]"
       style={{ color: 'var(--v2-text)', lineHeight: 1.15 }}
     >
       <span
