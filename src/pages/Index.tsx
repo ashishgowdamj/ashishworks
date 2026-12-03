@@ -78,13 +78,6 @@ const Index: React.FC = () => {
       <div className="lg:flex lg:justify-between lg:gap-4">
         <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
           <div>
-            <img
-              src="/ashish.jpg"
-              alt={profile.name}
-              width={88}
-              height={88}
-              className="mb-6 h-20 w-20 rounded-full border-2 border-slate-200/20 object-cover shadow-lg sm:h-24 sm:w-24"
-            />
             <h1 className="text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl">
               <a href="/">{profile.name}</a>
             </h1>
