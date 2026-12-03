@@ -209,7 +209,7 @@ export const experience: Role[] = [
   {
     company: "Dhanvith Ventures",
     title: "Software Engineer",
-    period: "Nov 2025 — Present",
+    period: "Nov 2025 - Present",
     type: "Full-time",
     link: "https://www.dhanvith-ventures.com",
     detail:
@@ -219,7 +219,7 @@ export const experience: Role[] = [
   {
     company: "Applogika",
     title: "Forward Deployed Engineer & AWS Builder Intern",
-    period: "Dec 2025 — Apr 2026",
+    period: "Dec 2025 - Apr 2026",
     type: "Internship · Remote",
     detail:
       "Worked remotely on cloud-backed AI systems and AWS infrastructure, progressing from AWS Builder Intern (Dec 2025 – Mar 2026) to Forward Deployed Engineer (Mar 2026 – Apr 2026).",
@@ -228,7 +228,7 @@ export const experience: Role[] = [
   {
     company: "Ideafloats Technologies",
     title: "Full Stack Developer Intern",
-    period: "Sep 2025 — Nov 2025",
+    period: "Sep 2025 - Nov 2025",
     type: "Internship",
     detail:
       "Built responsive interfaces, dashboard components, and data-driven features for healthcare platforms supporting digital health management.",
@@ -237,7 +237,7 @@ export const experience: Role[] = [
   {
     company: "Ideafloats Technologies",
     title: "UI/UX Design Intern",
-    period: "Jun 2025 — Sep 2025",
+    period: "Jun 2025 - Sep 2025",
     type: "Internship",
     detail:
       "Designed wireframes, mockups, and high-fidelity screens in Figma, and built a clean, responsive EMR medical website focused on usability and easy navigation.",
@@ -246,7 +246,7 @@ export const experience: Role[] = [
   {
     company: "Dhanvith Ventures",
     title: "Software Developer Intern",
-    period: "Jan 2025 — Jun 2025",
+    period: "Jan 2025 - Jun 2025",
     type: "Internship",
     link: "https://www.dhanvith-ventures.com",
     detail:

@@ -176,10 +176,11 @@ const Index: React.FC = () => {
             <StickySectionHeading title="About" />
             <div>
               <p className="mb-4">
-                I&apos;m a software engineer based in Bengaluru who builds full-stack web apps,
-                real-time dashboards, and cross-platform mobile products. I enjoy working where
-                product design meets engineering — turning complex operational data and live
-                telemetry into interfaces people can actually use without friction.
+                I&apos;m a software engineer based in Bengaluru working across full-stack web apps,
+                real-time dashboards, Python desktop GUIs, embedded-board connectivity (WiFi, SSH,
+                serial, NTRIP), cross-platform packaging, and test-driven fixes for field systems.
+                I&apos;m comfortable debugging across the software, the device, and the deployment
+                environment.
               </p>
               <p className="mb-4">
                 Currently, I&apos;m a Software Engineer at{" "}
@@ -191,8 +192,8 @@ const Index: React.FC = () => {
                 >
                   Dhanvith Ventures
                 </a>
-                , building web and mobile software across fleet monitoring, analytics, and
-                business operations. Alongside my day-to-day work, I run{" "}
+                , building web, mobile, and desktop software across fleet monitoring, analytics,
+                and GNSS hardware tooling. Alongside my day-to-day work, I run{" "}
                 <a
                   className="font-medium text-slate-200 hover:text-teal-300 focus-visible:text-teal-300"
                   href={profile.agency}
@@ -207,9 +208,9 @@ const Index: React.FC = () => {
                 full-stack development, and graduated with a BCA from RNS Institute of Technology.
               </p>
               <p>
-                Lately I&apos;ve been going deeper on real-time systems — sockets, stream
-                processing, offline-first sync, and graceful states when feeds drop — as well as
-                wireframing in Figma and building AI-backed cloud workflows.
+                Lately I&apos;ve been going deeper on real-time systems: sockets, stream
+                processing, offline-first sync, graceful states when feeds drop, and AI-backed
+                cloud workflows.
               </p>
             </div>
           </section>

@@ -33,26 +33,60 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "FleetTrack",
-    short: "Fleet tracking & telematics",
+    title: "R45 FleetTrack",
+    short: "Real-time GNSS fleet & device monitoring",
     domain: "Real-time",
     status: "internal",
     madeAt: "Dhanvith Ventures",
     featured: true,
-    tagline: "Real-time tracking console for a live vehicle fleet.",
+    tagline:
+      "Real-time monitoring platform for ESP32-based GNSS (DGNSS/RTK) receivers in the field, with a live web dashboard, a mobile app, and an Android firmware-update pilot.",
     problem:
-      "Fleet operators were working from stale position reports. By the time a vehicle drifted off route or idled too long, the window to act had already closed.",
+      "Field operators needed live visibility into distributed GNSS receivers, reliable device health alerting, and safe remote firmware updates without manual intervention.",
     contribution:
-      "I built the web dashboard: a live vehicle map, geofence alerts, route playback and driver analytics. Positions arrive over a socket stream and render on Leaflet, so the map reflects what is happening on the road rather than what happened five minutes ago.",
+      "Built the telemetry pipeline (MQTT validation into append-only PostgreSQL history, in-memory latest state, and Socket.IO broadcasts with HTTP fallback), firmware health rules engine with digest alerts, live Leaflet operations UI, and signed Android firmware-update commands with checksum verification.",
     metrics: [
-      { value: "2,000+", label: "vehicles tracked" },
-      { value: "<200ms", label: "position updates" },
-      { value: "99.9%", label: "uptime" },
+      { value: "585", label: "commits" },
+      { value: "24k+ LOC", label: "backend + dashboard" },
+      { value: "v0.2.0", label: "Android OTA pilot" },
     ],
-    tech: ["React", "TypeScript", "Socket.IO", "MQTT", "Leaflet", "Supabase", "Recharts"],
+    tech: [
+      "React",
+      "Node.js",
+      "Express",
+      "Socket.IO",
+      "PostgreSQL",
+      "MQTT",
+      "Leaflet",
+      "React Native",
+      "Expo",
+      "Supabase",
+      "Docker",
+    ],
     category: "Real-time systems",
-    year: "2025",
+    year: "2026",
     image: "/work/fleettrack-login.png",
+  },
+  {
+    title: "RR2 GUI (Record & Replay 2)",
+    short: "Cross-platform GNSS receiver controller",
+    domain: "Desktop / Embedded",
+    status: "internal",
+    madeAt: "Dhanvith Ventures",
+    featured: true,
+    tagline:
+      "Cross-platform desktop application for controlling a GNSS receiver board over serial, WiFi hotspot, and SSH, with live RTCM/NTRIP correction input.",
+    problem:
+      "Field engineers needed a reliable desktop tool to control receiver boards, record position and provenance data, and recover from field connectivity failures on Windows and macOS.",
+    contribution:
+      "Built the Python GUI (~30 modules) and test suite, packaged Windows (PyInstaller + Inno Setup) and macOS (DMG) releases with an auto-updater, fixed WiFi/SSH timeouts, clock-sync and boot-slot issues, and added operator safety modals and OOXML-validated manuals.",
+    metrics: [
+      { value: "~30", label: "Python modules" },
+      { value: "Win + macOS", label: "packaged + auto-update" },
+    ],
+    tech: ["Python", "PyInstaller", "SSH", "Serial", "NTRIP / RTCM", "Inno Setup", "macOS DMG"],
+    category: "Desktop & embedded",
+    year: "2026",
   },
   {
     title: "Offers Unlimited",
@@ -65,7 +99,7 @@ export const projects: Project[] = [
     problem:
       "Retail offers live in paper flyers and scattered posts. Shoppers cannot search them, and the businesses running them have no way to publish at any scale.",
     contribution:
-      "I built the cross-platform mobile app and the admin portal behind it. The portal handles bulk CSV import for stores and flyers, an image pipeline for flyer pages, and full CRUD across brands, stores, categories and flyers — so a non-technical operator can load a season of promotions without touching a database.",
+      "I built the cross-platform mobile app and the admin portal behind it. The portal handles bulk CSV import for stores and flyers, an image pipeline for flyer pages, and full CRUD across brands, stores, categories and flyers, so a non-technical operator can load a season of promotions without touching a database.",
     metrics: [
       { value: "iOS + Android", label: "single codebase" },
       { value: "CSV bulk import", label: "operator workflow" },
@@ -86,7 +120,7 @@ export const projects: Project[] = [
     problem:
       "The data existed but nobody could interrogate it. Answering a routine question meant asking someone to write SQL and waiting.",
     contribution:
-      "I built the reporting interface — search, filtering and visualisation over SQL-backed workflows — so the people who needed answers could get them without going through an engineer.",
+      "I built the reporting interface, including search, filtering and visualisation over SQL-backed workflows, so the people who needed answers could get them without going through an engineer.",
     tech: ["React", "TypeScript", "Node.js", "Express", "SQL", "Tailwind CSS"],
     category: "Data platform",
     year: "2025",
@@ -132,7 +166,7 @@ export const projects: Project[] = [
     problem:
       "An established engineering firm had no credible web presence, which cost them enquiries they never knew about.",
     contribution:
-      "I built the site end to end — responsive across devices, structured for search, and organised so a visitor understands what the firm does within one screen.",
+      "I built the site end to end: responsive across devices, structured for search, and organised so a visitor understands what the firm does within one screen.",
     tech: ["React", "TypeScript", "Responsive design", "SEO"],
     category: "Web",
     year: "2025",

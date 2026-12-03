@@ -89,7 +89,7 @@ const Archive: React.FC = () => {
                   </td>
                   <td className="hidden py-4 pr-4 align-top text-sm lg:table-cell">
                     <div className="translate-y-px whitespace-nowrap">
-                      {project.madeAt || "—"}
+                      {project.madeAt || "-"}
                     </div>
                   </td>
                   <td className="hidden py-4 pr-4 align-top lg:table-cell">
