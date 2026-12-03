@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { SpotlightLayout } from "@/components/SpotlightLayout";
+import { TimeTravelModal } from "@/components/TimeTravelModal";
 import { experience, profile } from "@/lib/content";
 import { projects } from "@/lib/projects";
 
@@ -426,6 +427,7 @@ const Index: React.FC = () => {
           </footer>
         </main>
       </div>
+      <TimeTravelModal />
     </SpotlightLayout>
   );
 };
