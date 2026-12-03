@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Globe, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { SpotlightLayout } from "@/components/SpotlightLayout";
 import { experience, profile } from "@/lib/content";
 import { projects } from "@/lib/projects";
@@ -164,19 +164,6 @@ const Index: React.FC = () => {
                 <Mail className="h-6 w-6" aria-hidden="true" />
               </a>
             </li>
-            <li className="mr-5 shrink-0 text-xs">
-              <a
-                className="block hover:text-slate-200"
-                href={profile.agency}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="Vortex Lane (opens in a new tab)"
-                title="Vortex Lane"
-              >
-                <span className="sr-only">Vortex Lane</span>
-                <Globe className="h-6 w-6" aria-hidden="true" />
-              </a>
-            </li>
           </ul>
         </header>
 
@@ -222,7 +209,7 @@ const Index: React.FC = () => {
               <p>
                 Lately I&apos;ve been going deeper on real-time systems — sockets, stream
                 processing, offline-first sync, and graceful states when feeds drop — as well as
-                wireframing in Figma and building side projects like MatchPulse.
+                wireframing in Figma and building AI-backed cloud workflows.
               </p>
             </div>
           </section>

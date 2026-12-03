@@ -157,21 +157,4 @@ export const projects: Project[] = [
     image: "/dhanvith-hero.png",
     link: "https://www.dhanvith-ventures.com",
   },
-  {
-    title: "MatchPulse",
-    short: "IPL match predictor",
-    domain: "Side project",
-    status: "personal",
-    madeAt: "Personal",
-    featured: true,
-    tagline: "IPL match predictor. Built because I wanted to know.",
-    problem:
-      "A personal project. I wanted to see how far simple modelling could get on match outcomes, and to have something to argue about with friends.",
-    contribution:
-      "I built the data pipeline, the prediction logic and the interface. No client, no brief — which made it the project where I tried things I would not risk on someone else's product.",
-    tech: ["React", "TypeScript", "Data analysis"],
-    category: "Personal",
-    year: "2025",
-    image: "/work/matchpulse.png",
-  },
 ];
