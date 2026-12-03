@@ -27,6 +27,8 @@ export type Project = {
   link?: string;
   repo?: string;
   doc?: string;
+  madeAt?: string;
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
@@ -35,6 +37,8 @@ export const projects: Project[] = [
     short: "Fleet tracking & telematics",
     domain: "Real-time",
     status: "internal",
+    madeAt: "Dhanvith Ventures",
+    featured: true,
     tagline: "Real-time tracking console for a live vehicle fleet.",
     problem:
       "Fleet operators were working from stale position reports. By the time a vehicle drifted off route or idled too long, the window to act had already closed.",
@@ -55,6 +59,8 @@ export const projects: Project[] = [
     short: "Deals discovery app + admin",
     domain: "Mobile",
     status: "internal",
+    madeAt: "Dhanvith Ventures",
+    featured: true,
     tagline: "Deals discovery app, plus the admin portal that feeds it.",
     problem:
       "Retail offers live in paper flyers and scattered posts. Shoppers cannot search them, and the businesses running them have no way to publish at any scale.",
@@ -75,6 +81,7 @@ export const projects: Project[] = [
     short: "Enterprise reporting dashboard",
     domain: "Data",
     status: "internal",
+    madeAt: "Dhanvith Ventures",
     tagline: "Search, filter and report across large operational datasets.",
     problem:
       "The data existed but nobody could interrogate it. Answering a routine question meant asking someone to write SQL and waiting.",
@@ -89,6 +96,7 @@ export const projects: Project[] = [
     short: "Supply-chain asset tracking",
     domain: "Logistics",
     status: "internal",
+    madeAt: "Dhanvith Ventures",
     tagline: "Asset tracking across multi-warehouse supply chains.",
     problem:
       "Warehouse floors have poor connectivity, but compliance still demands an unbroken audit trail. A scanner that only works online is a scanner that loses records.",
@@ -103,6 +111,7 @@ export const projects: Project[] = [
     short: "GPS simulator & record/replay",
     domain: "Tooling",
     status: "internal",
+    madeAt: "Dhanvith Ventures",
     tagline: "Field-test GPS behaviour without going to the field.",
     problem:
       "Testing location features meant physically driving routes. Every code change cost hours and a tank of fuel, and a bug found at the desk could not be reproduced on demand.",
@@ -117,6 +126,8 @@ export const projects: Project[] = [
     short: "Corporate site, live",
     domain: "Web",
     status: "live",
+    madeAt: "Vortex Lane",
+    featured: true,
     tagline: "Corporate site for an electronics engineering firm.",
     problem:
       "An established engineering firm had no credible web presence, which cost them enquiries they never knew about.",
@@ -129,10 +140,12 @@ export const projects: Project[] = [
     link: "https://advina.in/",
   },
   {
-    title: "Dhanvith",
+    title: "Dhanvith Ventures",
     short: "Company site, live",
     domain: "Web",
     status: "live",
+    madeAt: "Dhanvith Ventures",
+    featured: true,
     tagline: "Company site for the firm I build with.",
     problem:
       "The company needed a front door: something that presents the work clearly to prospective clients and partners.",
@@ -149,6 +162,8 @@ export const projects: Project[] = [
     short: "IPL match predictor",
     domain: "Side project",
     status: "personal",
+    madeAt: "Personal",
+    featured: true,
     tagline: "IPL match predictor. Built because I wanted to know.",
     problem:
       "A personal project. I wanted to see how far simple modelling could get on match outcomes, and to have something to argue about with friends.",

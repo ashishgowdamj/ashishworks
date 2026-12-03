@@ -201,6 +201,8 @@ export type Role = {
   period: string;
   type: string;
   detail: string;
+  link?: string;
+  tech?: string[];
 };
 
 export const experience: Role[] = [
@@ -209,8 +211,10 @@ export const experience: Role[] = [
     title: "Software Developer",
     period: "Nov 2025 — Present",
     type: "Full-time",
+    link: "https://www.dhanvith-ventures.com",
     detail:
-      "Web and mobile products across analytics, monitoring and business management. Frontend, database-connected applications, and shipping features through design, testing and deployment.",
+      "Build web and mobile products across analytics, real-time fleet monitoring, and business management. Own frontend architecture, database-connected applications, and end-to-end delivery from design through testing and deployment.",
+    tech: ["React", "TypeScript", "React Native", "Node.js", "Supabase", "Socket.IO", "Leaflet"],
   },
   {
     company: "Ideafloats Technologies",
@@ -218,7 +222,8 @@ export const experience: Role[] = [
     period: "Sep 2025 — Nov 2025",
     type: "Internship",
     detail:
-      "Healthcare platforms for digital health management. Built responsive interfaces, dashboard components and data-driven features.",
+      "Built responsive interfaces, dashboard components, and data-driven features for healthcare platforms supporting digital health management.",
+    tech: ["React", "TypeScript", "Tailwind CSS", "REST APIs", "PostgreSQL"],
   },
   {
     company: "Ideafloats Technologies",
@@ -226,6 +231,7 @@ export const experience: Role[] = [
     period: "Jun 2025 — Sep 2025",
     type: "Internship",
     detail:
-      "Wireframes, user flows and high-fidelity interfaces in Figma, then worked with developers to get them built as designed.",
+      "Designed wireframes, user flows, and high-fidelity interfaces in Figma, partnering closely with developers to ensure accurate implementation.",
+    tech: ["Figma", "Wireframing", "Prototyping", "UI Systems"],
   },
 ];

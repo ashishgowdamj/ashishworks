@@ -89,13 +89,23 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-slate-900 leading-relaxed text-slate-400 antialiased selection:bg-teal-300 selection:text-teal-900;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "ss03", "cv02", "cv11";
   }
 
   html {
     scroll-behavior: smooth;
   }
+}
+
+.nav .active .nav-indicator {
+  width: 4rem;
+  background-color: rgb(226 232 240);
+}
+
+.nav .active .nav-text {
+  color: rgb(226 232 240);
 }
 
 @layer base {
