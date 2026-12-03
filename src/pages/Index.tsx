@@ -189,13 +189,13 @@ const Index: React.FC = () => {
             <StickySectionHeading title="About" />
             <div>
               <p className="mb-4">
-                I&apos;m a software developer based in Bengaluru who builds full-stack web apps,
+                I&apos;m a software engineer based in Bengaluru who builds full-stack web apps,
                 real-time dashboards, and cross-platform mobile products. I enjoy working where
                 product design meets engineering — turning complex operational data and live
                 telemetry into interfaces people can actually use without friction.
               </p>
               <p className="mb-4">
-                Currently, I&apos;m a Software Developer at{" "}
+                Currently, I&apos;m a Software Engineer at{" "}
                 <a
                   className="font-medium text-slate-200 hover:text-teal-300 focus-visible:text-teal-300"
                   href="https://www.dhanvith-ventures.com"
@@ -215,9 +215,9 @@ const Index: React.FC = () => {
                   Vortex Lane
                 </a>
                 , a small engineering practice taking on full-stack and AI builds for teams
-                that need to ship quickly. Previously, I interned at Ideafloats Technologies
-                across both UI/UX design and full-stack development after graduating with a BCA
-                from RNS First Grade College.
+                that need to ship quickly. Previously, I worked remotely with Applogika on AWS
+                and AI systems, interned at Ideafloats Technologies across UI/UX design and
+                full-stack development, and graduated with a BCA from RNS Institute of Technology.
               </p>
               <p>
                 Lately I&apos;ve been going deeper on real-time systems — sockets, stream

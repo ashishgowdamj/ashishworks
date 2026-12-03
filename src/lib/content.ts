@@ -5,7 +5,7 @@
 
 export const profile = {
   name: "Ashish Gowda M J",
-  role: "Software Developer",
+  role: "Software Engineer",
   location: "Bengaluru, Karnataka, India",
   email: "ashishgowdamj@gmail.com",
   phone: "+91-63620-32496",
@@ -184,9 +184,9 @@ export const faqs = [
 
 export const education = {
   degree: "Bachelor of Computer Applications (BCA)",
-  institution: "RNS First Grade College, Bengaluru",
-  period: "Aug 2022 – June 2025",
-  score: "CGPA 8.35 / 10",
+  institution: "RNS Institute of Technology, Bengaluru",
+  period: "Aug 2022 – Jun 2025",
+  score: "Grade: 8.3",
 };
 
 export const courses = [
@@ -207,14 +207,23 @@ export type Role = {
 
 export const experience: Role[] = [
   {
-    company: "Dhanvith Ventures LLP",
-    title: "Software Developer",
+    company: "Dhanvith Ventures",
+    title: "Software Engineer",
     period: "Nov 2025 — Present",
     type: "Full-time",
     link: "https://www.dhanvith-ventures.com",
     detail:
-      "Build web and mobile products across analytics, real-time fleet monitoring, and business management. Own frontend architecture, database-connected applications, and end-to-end delivery from design through testing and deployment.",
-    tech: ["React", "TypeScript", "React Native", "Node.js", "Supabase", "Socket.IO", "Leaflet"],
+      "Build web and mobile products across analytics, real-time fleet monitoring, AI workflows, and business management. Own frontend architecture, database-connected applications, and end-to-end delivery from design through deployment.",
+    tech: ["React", "TypeScript", "React Native", "Node.js", "Supabase", "Socket.IO", "AI"],
+  },
+  {
+    company: "Applogika",
+    title: "Forward Deployed Engineer & AWS Builder Intern",
+    period: "Dec 2025 — Apr 2026",
+    type: "Internship · Remote",
+    detail:
+      "Worked remotely on cloud-backed AI systems and AWS infrastructure, progressing from AWS Builder Intern (Dec 2025 – Mar 2026) to Forward Deployed Engineer (Mar 2026 – Apr 2026).",
+    tech: ["AWS", "Cloud Computing", "Artificial Intelligence", "Python"],
   },
   {
     company: "Ideafloats Technologies",
@@ -231,7 +240,17 @@ export const experience: Role[] = [
     period: "Jun 2025 — Sep 2025",
     type: "Internship",
     detail:
-      "Designed wireframes, user flows, and high-fidelity interfaces in Figma, partnering closely with developers to ensure accurate implementation.",
-    tech: ["Figma", "Wireframing", "Prototyping", "UI Systems"],
+      "Designed wireframes, mockups, and high-fidelity screens in Figma, and built a clean, responsive EMR medical website focused on usability and easy navigation.",
+    tech: ["Figma", "Wireframing", "Prototyping", "Web Design"],
+  },
+  {
+    company: "Dhanvith Ventures",
+    title: "Software Developer Intern",
+    period: "Jan 2025 — Jun 2025",
+    type: "Internship",
+    link: "https://www.dhanvith-ventures.com",
+    detail:
+      "Built Python GUI applications and internal tooling on-site in Bengaluru prior to transitioning into a full-time Software Engineer role.",
+    tech: ["Python", "Python GUI", "Application Development"],
   },
 ];
