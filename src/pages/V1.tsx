@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ChevronDown, Code2, Cpu, Layers, Mail } from "lucide-react";
-import { experience, profile, services, stack } from "@/lib/content";
+import { ArrowLeft, ChevronDown, Code2, Cpu, Layers, Mail, Send } from "lucide-react";
+import { experience, profile, stack } from "@/lib/content";
 import { projects } from "@/lib/projects";
 
 const V1: React.FC = () => {
@@ -10,173 +10,237 @@ const V1: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-zinc-950 font-sans text-zinc-200">
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-zinc-950/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <div
+      className="min-h-screen bg-white text-[#222222]"
+      style={{ fontFamily: "'Lato', 'Inter', sans-serif" }}
+    >
+      {/* Top Navbar */}
+      <header className="fixed inset-x-0 top-0 z-40 bg-black/80 text-white backdrop-blur-sm">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3.5">
           <div className="flex items-center gap-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-zinc-300 transition hover:border-teal-400/60 hover:text-teal-300"
+              className="inline-flex items-center gap-1.5 rounded border border-white/25 px-3 py-1 text-xs font-medium text-zinc-200 transition hover:border-white hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Current Site
             </Link>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
-              v1 · 2016 Edition
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-300">
+              {profile.name}
             </span>
           </div>
-          <nav className="hidden gap-6 text-xs font-semibold uppercase tracking-widest text-zinc-400 sm:flex">
-            <a href="#v1-about" className="hover:text-white">About</a>
-            <a href="#v1-passion" className="hover:text-white">Passion</a>
-            <a href="#v1-experience" className="hover:text-white">Experience</a>
-            <a href="#v1-work" className="hover:text-white">Work</a>
-            <a href="#v1-contact" className="hover:text-white">Contact</a>
+          <nav className="hidden gap-6 text-xs font-bold uppercase tracking-widest text-zinc-300 sm:flex">
+            <a href="#about" className="hover:text-white">About</a>
+            <a href="#services" className="hover:text-white">Passion</a>
+            <a href="#experience" className="hover:text-white">Experience</a>
+            <a href="#portfolio" className="hover:text-white">Work</a>
+            <a href="#contact" className="hover:text-white">Contact</a>
           </nav>
         </div>
       </header>
 
+      {/* #intro */}
       <section
-        className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center"
+        id="intro"
+        className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center text-white"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 35%, rgba(30, 58, 138, 0.35), rgba(9, 9, 11, 0.96) 70%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.72) 35%, rgba(0,0,0,0.5) 100%), linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%)",
         }}
       >
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-zinc-400">
-          Bengaluru, India
-        </p>
-        <h1 className="text-4xl font-light tracking-[0.18em] text-white sm:text-6xl">
-          HI, I&apos;M ASHISH
+        <h1 className="text-4xl font-light uppercase tracking-[0.25em] sm:text-6xl">
+          Hi, I&apos;m Ashish
         </h1>
-        <p className="mt-4 max-w-lg text-sm font-normal tracking-wide text-zinc-300 sm:text-base">
-          {profile.role} · Real-Time Systems, Desktop GUIs &amp; Full-Stack Web
+        <p className="mt-5 text-sm font-light uppercase tracking-[0.25em] text-zinc-300 sm:text-base">
+          {profile.role} &amp; Product Developer
         </p>
         <a
-          href="#v1-about"
-          aria-label="Scroll to about"
-          className="mt-16 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-zinc-300 transition hover:border-white hover:text-white"
+          href="#about"
+          aria-label="Scroll down"
+          className="mt-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/40 text-white/80 transition hover:border-white hover:text-white"
         >
           <ChevronDown className="h-5 w-5" />
         </a>
       </section>
 
-      <section id="v1-about" className="bg-white py-24 text-zinc-800">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <h2 className="text-2xl font-light uppercase tracking-[0.2em] text-zinc-900">
-            A Little About Me
+      {/* #about */}
+      <section id="about" className="bg-white py-24 text-center">
+        <div className="mx-auto max-w-3xl px-6">
+          <h2 className="text-2xl font-light uppercase tracking-[0.18em] text-black sm:text-3xl">
+            A Little Bit About Me
           </h2>
           <img
             src="/ashish.jpg"
             alt={profile.name}
-            className="mx-auto my-8 h-32 w-32 rounded-full object-cover shadow-md"
+            className="mx-auto my-8 h-36 w-36 rounded-full object-cover shadow-md"
           />
-          <p className="leading-relaxed text-zinc-600">
-            I&apos;m {profile.name}, a {profile.role.toLowerCase()} working across full-stack web
-            apps, real-time dashboards, Python desktop GUIs, embedded-board connectivity (WiFi,
-            SSH, serial, NTRIP), and cross-platform packaging. Currently building at{" "}
-            <span className="font-medium text-zinc-900">Dhanvith Ventures</span> and running{" "}
-            <span className="font-medium text-zinc-900">Vortex Lane</span>.
+          <p className="text-base leading-relaxed text-zinc-600">
+            Hey! My name is {profile.name} and I&apos;m a {profile.role.toLowerCase()} working
+            across full-stack web apps, real-time dashboards, Python desktop GUIs, embedded-board
+            connectivity (WiFi, SSH, serial, NTRIP), and cross-platform packaging. Currently
+            building at <strong className="font-semibold text-zinc-900">Dhanvith Ventures</strong>{" "}
+            and running <strong className="font-semibold text-zinc-900">Vortex Lane</strong>.
           </p>
+
+          <div className="mt-14 bg-[#F0F0F0] p-8">
+            <h3 className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-zinc-700">
+              TL;DR? Self Proclamations:
+            </h3>
+            <div className="grid gap-6 sm:grid-cols-3">
+              <div>
+                <Layers className="mx-auto mb-2 h-6 w-6 text-zinc-800" />
+                <p className="text-xs font-bold uppercase tracking-wider text-zinc-800">
+                  Full-Stack Builder
+                </p>
+              </div>
+              <div>
+                <Cpu className="mx-auto mb-2 h-6 w-6 text-zinc-800" />
+                <p className="text-xs font-bold uppercase tracking-wider text-zinc-800">
+                  Embedded &amp; Real-Time
+                </p>
+              </div>
+              <div>
+                <Code2 className="mx-auto mb-2 h-6 w-6 text-zinc-800" />
+                <p className="text-xs font-bold uppercase tracking-wider text-zinc-800">
+                  Field Debugger
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="v1-passion" className="bg-zinc-100 py-24 text-zinc-800">
+      {/* #services */}
+      <section id="services" className="bg-[#F0F0F0] py-24 text-center">
         <div className="mx-auto max-w-5xl px-6">
-          <h2 className="mb-14 text-center text-2xl font-light uppercase tracking-[0.2em] text-zinc-900">
+          <h2 className="mb-14 text-2xl font-light uppercase tracking-[0.18em] text-black sm:text-3xl">
             What I Do
           </h2>
           <div className="grid gap-10 md:grid-cols-3">
             {[
               {
                 icon: Layers,
-                title: "Full-Stack Web & Mobile",
-                desc: services[0].detail,
+                title: "Web & Mobile Apps",
+                desc: "Full-stack React, TypeScript, Node.js, and React Native products built from empty repo to production.",
               },
               {
                 icon: Cpu,
-                title: "Real-Time & Embedded",
-                desc: "Live MQTT telemetry, Socket.IO dashboards, and Python GUIs talking to GNSS hardware over serial, WiFi, and SSH.",
+                title: "Real-Time & GNSS",
+                desc: "Live MQTT/Socket.IO telemetry dashboards, Leaflet maps, and Python desktop GUIs talking to GNSS hardware.",
               },
               {
                 icon: Code2,
-                title: "Packaging & Reliability",
-                desc: "PyInstaller, Inno Setup, macOS DMG, automated test suites, and field-tested debugging across software and deployment.",
+                title: "Packaging & Ops",
+                desc: "PyInstaller, Inno Setup, macOS DMG installers, auto-updaters, and soak-tested field reliability.",
               },
-            ].map((item) => (
-              <div key={item.title} className="text-center">
-                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-zinc-900 text-teal-300">
-                  <item.icon className="h-8 w-8" />
+            ].map((svc) => (
+              <div key={svc.title}>
+                <div className="mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-[#222222] text-white">
+                  <svc.icon className="h-9 w-9" />
                 </div>
-                <h3 className="text-sm font-semibold uppercase tracking-widest text-zinc-900">
-                  {item.title}
+                <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-black">
+                  {svc.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600">{item.desc}</p>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-600">{svc.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="v1-experience" className="bg-white py-24 text-zinc-800">
+      {/* #experience */}
+      <section id="experience" className="bg-white py-24">
         <div className="mx-auto max-w-4xl px-6">
-          <h2 className="mb-12 text-center text-2xl font-light uppercase tracking-[0.2em] text-zinc-900">
+          <h2 className="mb-12 text-center text-2xl font-light uppercase tracking-[0.18em] text-black sm:text-3xl">
             Experience
           </h2>
-          <div className="space-y-8">
-            {experience.map((role) => (
-              <div
-                key={`${role.company}-${role.title}`}
-                className="border-l-2 border-zinc-900 pl-6"
-              >
-                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-                  {role.period}
-                </p>
-                <h3 className="mt-1 text-lg font-semibold text-zinc-900">
-                  {role.title} · {role.company}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{role.detail}</p>
+          <div className="grid gap-10 md:grid-cols-2">
+            <div className="space-y-6">
+              {experience.map((role) => (
+                <div
+                  key={`${role.company}-${role.title}`}
+                  className="border-l-2 border-[#222222] pl-5"
+                >
+                  <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                    {role.period}
+                  </p>
+                  <h3 className="mt-1 text-base font-bold text-black">
+                    {role.title} · {role.company}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{role.detail}</p>
+                </div>
+              ))}
+            </div>
+            <div>
+              <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
+                Some technologies I&apos;ve worked with:
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {stack.flatMap((g) => g.items).map((item) => (
+                  <span
+                    key={item.name}
+                    className="border border-zinc-300 bg-[#F8F8F8] px-3 py-1.5 text-xs font-medium text-zinc-800"
+                  >
+                    {item.name}
+                  </span>
+                ))}
               </div>
-            ))}
-          </div>
-          <div className="mt-12 flex flex-wrap justify-center gap-2">
-            {stack.flatMap((g) => g.items).map((item) => (
-              <span
-                key={item.name}
-                className="rounded border border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-700"
-              >
-                {item.name}
-              </span>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="v1-work" className="bg-zinc-900 py-24 text-zinc-100">
+      {/* #resume */}
+      <section
+        id="resume"
+        className="py-20 text-center text-white"
+        style={{
+          background:
+            "linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), linear-gradient(135deg, #1e293b 0%, #0f172a 100%)",
+        }}
+      >
+        <div className="mx-auto max-w-2xl px-6">
+          <h2 className="text-2xl font-light uppercase tracking-[0.2em] sm:text-3xl">
+            Check out my résumé!
+          </h2>
+          <a
+            href={profile.resumePath}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="mt-6 inline-block border-2 border-white px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition hover:bg-white hover:text-black"
+          >
+            Grab A Copy
+          </a>
+        </div>
+      </section>
+
+      {/* #portfolio */}
+      <section id="portfolio" className="bg-white py-24">
         <div className="mx-auto max-w-5xl px-6">
-          <h2 className="mb-14 text-center text-2xl font-light uppercase tracking-[0.2em] text-white">
+          <h2 className="mb-14 text-center text-2xl font-light uppercase tracking-[0.18em] text-black sm:text-3xl">
             What I&apos;ve Done
           </h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <div
                 key={project.title}
-                className="flex flex-col justify-between rounded border border-white/10 bg-zinc-950/60 p-6"
+                className="group flex flex-col justify-between border border-zinc-200 bg-[#F9F9F9] p-6 transition hover:border-zinc-900"
               >
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-widest text-teal-400">
-                    {project.year} · {project.domain}
-                  </span>
-                  <h3 className="mt-2 text-lg font-semibold text-white">{project.title}</h3>
-                  <p className="mt-2 text-sm text-zinc-400">{project.tagline}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-zinc-500">
+                    {project.year} · {project.category}
+                  </p>
+                  <h3 className="mt-2 text-lg font-bold text-black">{project.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600">{project.tagline}</p>
                 </div>
                 {project.link && (
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="mt-4 inline-block text-xs font-semibold uppercase tracking-wider text-teal-300 hover:underline"
+                    className="mt-4 inline-block text-xs font-bold uppercase tracking-widest text-blue-700 hover:underline"
                   >
-                    Visit Site
+                    View Project
                   </a>
                 )}
               </div>
@@ -185,22 +249,39 @@ const V1: React.FC = () => {
         </div>
       </section>
 
-      <footer id="v1-contact" className="bg-zinc-950 py-20 text-center text-zinc-400">
+      {/* #contact */}
+      <section id="contact" className="bg-[#F0F0F0] py-20 text-center">
         <div className="mx-auto max-w-xl px-6">
-          <Mail className="mx-auto mb-4 h-8 w-8 text-teal-300" />
-          <h2 className="text-xl font-light uppercase tracking-[0.2em] text-white">
-            Get In Touch
+          <Send className="mx-auto mb-4 h-9 w-9 text-[#222222]" />
+          <h2 className="text-2xl font-light uppercase tracking-[0.18em] text-black">
+            Get In Touch!
           </h2>
-          <p className="mt-3 text-sm">
-            Have a project or role in mind? Reach out anytime.
+          <p className="mt-3 text-sm text-zinc-600">
+            Whether you have an idea for a project or just want to chat, feel free to shoot me an
+            email!
           </p>
           <a
             href={`mailto:${profile.email}`}
-            className="mt-6 inline-block border border-white/30 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-white hover:text-zinc-950"
+            className="mt-6 inline-block border-2 border-[#222222] px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#222222] transition hover:bg-[#222222] hover:text-white"
           >
             Say Hello
           </a>
         </div>
+      </section>
+
+      <footer className="bg-[#222222] py-10 text-center text-xs text-zinc-400">
+        <div className="flex justify-center gap-4 pb-4">
+          <a href={profile.github} target="_blank" rel="noreferrer noopener" className="hover:text-white">
+            GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer noopener" className="hover:text-white">
+            LinkedIn
+          </a>
+          <a href={`mailto:${profile.email}`} className="hover:text-white">
+            <Mail className="inline h-3.5 w-3.5" />
+          </a>
+        </div>
+        <p>© {profile.name}</p>
       </footer>
     </div>
   );
