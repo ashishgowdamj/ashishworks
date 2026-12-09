@@ -11,7 +11,7 @@ export const profile = {
   phone: "+91-63620-32496",
   github: "https://github.com/ashishgowdamj",
   linkedin: "https://linkedin.com/in/ashishgowdamj",
-  agency: "https://vortex-lane.vercel.app",
+  agency: "https://vortexlane.in",
   agencyLabel: "vortex lane",
   resumePath: "/Ashish-Gowda-MJ-Resume.pdf",
   available: true,

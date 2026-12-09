@@ -191,4 +191,21 @@ export const projects: Project[] = [
     image: "/dhanvith-hero.png",
     link: "https://www.dhanvith-ventures.com",
   },
+  {
+    title: "Vortex Lane",
+    short: "Engineering practice site, live",
+    domain: "Web",
+    status: "live",
+    madeAt: "Vortex Lane",
+    featured: true,
+    tagline: "Engineering practice for full-stack web, mobile, and AI builds.",
+    problem:
+      "Teams needing rapid product engineering required a clear showcase of capabilities, shipped work, and direct engagement paths.",
+    contribution:
+      "Designed and built the web presence for my engineering practice, highlighting full-stack delivery, real-time systems, and AI-assisted product builds.",
+    tech: ["React", "TypeScript", "Tailwind CSS"],
+    category: "Web",
+    year: "2026",
+    link: "https://vortexlane.in",
+  },
 ];
